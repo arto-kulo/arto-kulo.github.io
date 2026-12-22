@@ -1,16 +1,16 @@
 <!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ArtoKulo</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"><link rel="stylesheet" href="style.css"></head><body><main>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"><link rel="stylesheet" href="style.css"></head><body><main>
 <header><h1>ArtoKulo</h1><span id="sync" role="status"></span></header><p id="msg" role="status"></p>
 <form id="login" data-action="auth.login">
  <label>Username<input name="username" autocomplete="username" required></label>
- <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+ <label for="pw">Password</label><div class="pw"><input id="pw" name="password" type="password" autocomplete="current-password" required><button type="button" id="peek" class="ghost" aria-label="Tampilkan password" aria-pressed="false"><i class="bi bi-eye" aria-hidden="true"></i></button></div>
  <label><input name="remember" type="checkbox"> Ingat saya</label><button>Masuk</button>
  <p>Lupa password? Hubungi Super Admin.</p>
 </form>
-<div id="app" hidden><nav aria-label="Menu utama"><button data-go="home">Beranda</button><button data-go="trx">Transaksi</button><button data-go="scan" class="scan">Smart Scan</button><button data-go="budget">Anggaran</button><button data-go="more">Lainnya</button></nav>
+<div id="app" hidden><nav aria-label="Menu utama"><button data-go="home"><i class="bi bi-house" aria-hidden="true"></i> <br>Beranda</button><button data-go="trx"><i class="bi bi-list-ul" aria-hidden="true"></i> <br>Transaksi</button><button data-go="scan" class="scan"><i class="bi bi-upc-scan" aria-hidden="true"></i> <br>Smart Scan</button><button data-go="budget"><i class="bi bi-pie-chart" aria-hidden="true"></i> <br>Anggaran</button><button data-go="more"><i class="bi bi-grid" aria-hidden="true"></i> <br>Lainnya</button></nav>
 <div data-view="home"><p id="hello"></p>
  <div class="hero">Total saldo<strong id="total"></strong><span id="month"></span><button id="eye" aria-pressed="false">Sembunyikan nominal</button></div>
- <div class="quick"><button data-new="Income">Pemasukan</button><button data-new="Expense">Pengeluaran</button><button data-new="Transfer">Transfer</button><button data-go="more">Rekening</button></div></div>
+ <div class="quick"><button data-new="Income"><i class="bi bi-arrow-down-circle" aria-hidden="true"></i> <br>Pemasukan</button><button data-new="Expense"><i class="bi bi-arrow-up-circle" aria-hidden="true"></i> <br>Pengeluaran</button><button data-new="Transfer"><i class="bi bi-arrow-left-right" aria-hidden="true"></i> <br>Transfer</button><button data-go="more"><i class="bi bi-wallet2" aria-hidden="true"></i> <br>Rekening</button></div></div>
 <div data-view="catat" hidden><section><h2 id="ttl">Catat transaksi</h2><form id="tf" data-action="transactions.create">
    <label>Jenis<select name="transaction_type" id="type"><option value="Expense">Pengeluaran</option><option value="Income">Pemasukan</option><option value="Transfer">Transfer</option></select></label>
    <label>Tanggal<input name="transaction_date" type="date" required></label>
@@ -21,13 +21,16 @@
    <label>Keterangan<input name="description" maxlength="200"></label><button>Simpan transaksi</button><button type="button" id="cancel" class="ghost" hidden>Batal ubah</button></form></section></div>
 <div data-view="trx" hidden><section><h2>Transaksi</h2><div class="tabs" role="group" aria-label="Saring jenis"><button data-tab="" aria-pressed="true">Semua</button><button data-tab="Income">Masuk</button><button data-tab="Expense">Keluar</button><button data-tab="Transfer">Transfer</button></div><p>30 transaksi terbaru.</p><ul id="trx"></ul></section></div>
 <div data-view="scan" hidden><section><h2>Smart Scan</h2><p>Belum tersedia. Akan dibuat pada Tahap 4.</p></section></div>
-<div data-view="budget" hidden><section><h2>Anggaran</h2><p>Belum tersedia. Akan dibuat pada Tahap 3.</p></section></div>
+<div data-view="budget" hidden class="grid">
+<section><h2>Anggaran</h2><ul id="buds"></ul><form data-action="budgets.save"><label>Bulan<input type="month" name="period" required></label><label>Kategori<select name="category_id" id="bcat" required></select></label><label>Batas (Rp)<input type="number" name="amount" min="1" required></label><button>Simpan anggaran</button></form></section>
+<section><h2>Tujuan keuangan</h2><ul id="goals"></ul><form data-action="goals.create"><label>Nama tujuan<input name="goal_name" maxlength="60" required></label><label>Target (Rp)<input type="number" name="target_amount" min="1" required></label><label>Tenggat<input type="date" name="target_date" required></label><button>Tambah tujuan</button></form></section>
+<section><h2>Tambah tabungan</h2><p>Nominal dikurangkan dari saldo rekening.</p><form data-action="contributions.create"><label>Tujuan<select name="goal_id" id="gsel" required></select></label><label>Dari rekening<select name="account_id" class="acc" required></select></label><label>Nominal (Rp)<input type="number" name="amount" min="1" required></label><label>Tanggal<input type="date" name="contribution_date" required></label><button>Simpan tabungan</button></form></section></div>
 <div data-view="more" hidden class="grid">
  <section><h2>Rekening</h2><ul id="accs"></ul><form data-action="accounts.create"><label>Nama rekening<input name="account_name" required></label>
    <label>Jenis<select name="account_type"><option value="Bank">Bank</option><option value="E-Wallet">E-wallet</option><option value="Cash">Tunai</option></select></label>
    <label>Saldo awal (Rp)<input name="opening_balance" type="number" min="0" step="1" value="0" required></label><button>Tambah rekening</button></form></section>
  <section><h2>Kategori</h2><ul id="cats"></ul><form data-action="categories.create"><label>Nama kategori<input name="category_name" maxlength="40" required></label><label>Jenis<select name="category_type"><option value="Expense">Pengeluaran</option><option value="Income">Pemasukan</option></select></label><button>Tambah kategori</button></form></section>
- <section><h2>Profil</h2><label>Tema<select id="theme"><option value="">Ikuti sistem</option><option value="light">Terang</option><option value="dark">Gelap</option></select></label><form data-action="auth.changePassword"><label>Password lama<input type="password" name="old_password" autocomplete="current-password" required></label><label>Password baru (min. 10)<input type="password" name="new_password" autocomplete="new-password" required></label><label>Ulangi password baru<input type="password" name="confirm_password" autocomplete="new-password" required></label><button>Ganti password</button></form><button id="out" class="ghost">Keluar</button></section>
+ <section><h2>Profil</h2><img id="ava" class="ava" alt="Foto profil" hidden><label>Foto profil<input type="file" id="photo" accept="image/*"></label><label>Tema<select id="theme"><option value="">Ikuti sistem</option><option value="light">Terang</option><option value="dark">Gelap</option></select></label><form data-action="auth.changePassword"><label>Password lama<input type="password" name="old_password" autocomplete="current-password" required></label><label>Password baru (min. 10)<input type="password" name="new_password" autocomplete="new-password" required></label><label>Ulangi password baru<input type="password" name="confirm_password" autocomplete="new-password" required></label><button>Ganti password</button></form><button id="out" class="ghost"><i class="bi bi-box-arrow-right" aria-hidden="true"></i> Keluar</button></section>
  <section id="admin" hidden><h2>Tambah pengguna</h2><form data-action="users.create">
    <label>Nama lengkap<input name="full_name" required></label><label>Username<input name="username" required></label>
    <label>Password awal<input name="password" type="password" minlength="10" autocomplete="new-password" required></label><button>Tambah pengguna</button></form></section>
@@ -37,7 +40,7 @@
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#'+c.charCodeAt(0)+';');
 const rp = n => new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(n);
-const TYPE = {Income:'Pemasukan',Expense:'Pengeluaran',Transfer:'Transfer'};
+const TYPE = {Income:'Pemasukan',Expense:'Pengeluaran',Transfer:'Transfer',Savings:'Tabungan'};
 let data, token = localStorage.getItem('ak') || sessionStorage.getItem('ak');
 async function api(action, payload={}){
   // text/plain menghindari preflight CORS pada Apps Script
@@ -45,7 +48,7 @@ async function api(action, payload={}){
   if(!r.success){ if(r.error.code==='SESSION_EXPIRED') signOut(); throw new Error(r.error.message); }
   return r.data;
 }
-function signOut(){ show('home'); token=null; data=null; localStorage.removeItem('ak'); sessionStorage.removeItem('ak'); $('#app').hidden=true; $('#login').hidden=false; document.querySelectorAll('form').forEach(f=>f.reset()); ['#accs','#trx','#total','#hello','#month'].forEach(s=>$(s).textContent=''); }
+function signOut(){ show('home'); $('#ava').removeAttribute('src'); $('#ava').hidden=true; $('#pw').type='password'; $('#peek').setAttribute('aria-pressed',false); $('#peek i').className='bi bi-eye'; ['#buds','#goals','#cats'].forEach(s=>$(s).textContent=''); token=null; data=null; localStorage.removeItem('ak'); sessionStorage.removeItem('ak'); $('#app').hidden=true; $('#login').hidden=false; document.querySelectorAll('form').forEach(f=>f.reset()); ['#accs','#trx','#total','#hello','#month'].forEach(s=>$(s).textContent=''); }
 function fields(){
   const t = $('#type').value, move = t==='Transfer';
   $('#dest').hidden=!move; $('#cat').hidden=move;
@@ -59,7 +62,9 @@ async function load(){
   $('#month').textContent=`Bulan ini: pemasukan ${rp(data.income)}, pengeluaran ${rp(data.expense)}, selisih ${rp(data.income-data.expense)}`;
   $('#accs').innerHTML = data.accounts.map(a=>`<li>${esc(a.account_name)} <b class="money">${rp(a.balance)}</b></li>`).join('') || '<li>Belum ada rekening.</li>';
   $('#cats').innerHTML = data.categories.map(c=>`<li>${esc(c.category_name)} (${TYPE[c.category_type]}) ${c.user_id?`<button class="ghost" data-arch="${esc(c.category_id)}" aria-label="Arsipkan ${esc(c.category_name)}">Arsipkan</button>`:''}</li>`).join('');
-  list();
+  list(); plan();
+  if(data.theme){ const v={Light:'light',Dark:'dark',System:''}[data.theme]; $('#theme').value=v; localStorage.setItem('ak-theme',v); theme(v); }
+  if(data.hasAvatar && !$('#ava').src) api('avatar.get').then(r=>avatar(r.data)).catch(e=>$('#msg').textContent=e.message);
   document.querySelectorAll('.acc').forEach(s=>s.innerHTML=data.accounts.map(a=>`<option value="${esc(a.account_id)}">${esc(a.account_name)}</option>`).join(''));
   $('#admin').hidden=!data.perms.includes('users.create');
   $('[name=transaction_date]').value ||= new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Jakarta'});
@@ -71,7 +76,7 @@ function list(){
   const name = (arr,key,v,label) => esc(arr.find(x=>x[key]===v)?.[label] || '');
   $('#trx').innerHTML = (data?.transactions||[]).filter(t=>!tab||t.transaction_type===tab).map(t=>{
     const head = t.transaction_date!==day ? `<li><h3>${esc(day=t.transaction_date)}</h3></li>` : '';
-    return head+`<li class="${esc(t.transaction_type)}">${TYPE[t.transaction_type]} <b class="money">${rp(t.amount)}</b><br><small>${name(data.accounts,'account_id',t.account_id,'account_name')} ${name(data.categories,'category_id',t.category_id,'category_name')} ${esc(t.description)}</small><br><button class="ghost" data-edit="${esc(t.transaction_id)}" aria-label="Ubah ${TYPE[t.transaction_type]} ${rp(t.amount)}">Ubah</button> <button class="ghost" data-void="${esc(t.transaction_id)}" aria-label="Batalkan ${TYPE[t.transaction_type]} ${rp(t.amount)}">Batalkan</button></li>`;
+    return head+`<li class="${esc(t.transaction_type)}">${TYPE[t.transaction_type]} <b class="money">${rp(t.amount)}</b><br><small>${name(data.accounts,'account_id',t.account_id,'account_name')} ${name(data.categories,'category_id',t.category_id,'category_name')} ${esc(t.description)}</small><br>${t.transaction_type==='Savings'?'':`<button class="ghost" data-edit="${esc(t.transaction_id)}" aria-label="Ubah ${TYPE[t.transaction_type]} ${rp(t.amount)}">Ubah</button>`} <button class="ghost" data-void="${esc(t.transaction_id)}" aria-label="Batalkan ${TYPE[t.transaction_type]} ${rp(t.amount)}">Batalkan</button></li>`;
   }).join('') || '<li>Belum ada transaksi.</li>';
 }
 function show(v){
@@ -89,7 +94,33 @@ function compose(type, t){
 }
 function theme(v){ if(v) document.documentElement.dataset.theme=v; else delete document.documentElement.dataset.theme; }
 $('#theme').value=localStorage.getItem('ak-theme')||''; theme($('#theme').value);
-$('#theme').onchange=e=>{ localStorage.setItem('ak-theme',e.target.value); theme(e.target.value); };
+$('#theme').onchange=e=>{
+  const v=e.target.value; localStorage.setItem('ak-theme',v); theme(v);
+  run(e.target, async()=>{ const t={light:'Light',dark:'Dark','':'System'}[v]; await api('settings.save',{theme:t}); data.theme=t; return 'Tema tersimpan.'; });
+};
+function avatar(b64){ if(b64){ $('#ava').src='data:image/jpeg;base64,'+b64; $('#ava').hidden=false; } }
+async function shrink(file){
+  const img = await createImageBitmap(file).catch(()=>{ throw new Error('Format gambar tidak bisa dibaca browser. Gunakan JPG, PNG, atau WebP.'); });
+  for(let side=512; side>=128; side=Math.round(side*.75)){
+    const s=Math.min(1,side/Math.max(img.width,img.height)), c=document.createElement('canvas');
+    c.width=Math.max(1,img.width*s); c.height=Math.max(1,img.height*s);
+    const x=c.getContext('2d'); x.fillStyle='#fff'; x.fillRect(0,0,c.width,c.height); x.drawImage(img,0,0,c.width,c.height);
+    for(const q of [.85,.7,.55]){ const d=c.toDataURL('image/jpeg',q).split(',')[1]; if(atob(d).length<=102400) return d; }
+  }
+  throw new Error('Foto tidak bisa dikecilkan sampai 100 KB');
+}
+$('#photo').onchange=e=>{ const file=e.target.files[0]; if(file) run(e.target, async()=>{ const d=await shrink(file); await api('avatar.upload',{data:d}); avatar(d); e.target.value=''; return 'Foto profil tersimpan.'; }); };
+function plan(){
+  const cat = v => data.categories.find(c=>c.category_id===v)?.category_name || 'Kategori diarsipkan';
+  const bar = (v,max,label) => `<progress max="${max}" value="${Math.min(v,max)}" aria-label="${esc(label)}"></progress>`;
+  $('#buds').innerHTML = data.budgets.map(b=>{ const r=b.used/b.amount, warn = r>1?['exclamation-octagon','Terlampaui']:r>=.8?['exclamation-triangle','Mendekati batas']:['check-circle','Aman'];
+    return `<li>${esc(cat(b.category_id))}, ${esc(b.period)}<br>${bar(b.used,b.amount,cat(b.category_id))}<br>${rp(b.used)} dari ${rp(b.amount)}<br><i class="bi bi-${warn[0]}" aria-hidden="true"></i> ${warn[1]} <button class="ghost" data-bud="${esc(b.budget_id)}" aria-label="Arsipkan anggaran ${esc(cat(b.category_id))} ${esc(b.period)}">Arsipkan</button></li>`; }).join('') || '<li>Belum ada anggaran.</li>';
+  $('#goals').innerHTML = data.goals.map(g=>`<li>${esc(g.goal_name)}<br>${bar(g.saved,g.target,g.goal_name)}<br>${rp(g.saved)} dari ${rp(g.target)} (${Math.floor(g.saved/g.target*100)}%), tenggat ${esc(g.due)}</li>`).join('') || '<li>Belum ada tujuan.</li>';
+  $('#gsel').innerHTML = data.goals.map(g=>`<option value="${esc(g.goal_id)}">${esc(g.goal_name)}</option>`).join('');
+  $('#bcat').innerHTML = data.categories.filter(c=>c.category_type==='Expense').map(c=>`<option value="${esc(c.category_id)}">${esc(c.category_name)}</option>`).join('');
+  const today = new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Jakarta'});
+  $('[name=period]').value ||= today.slice(0,7); $('[name=contribution_date]').value ||= today;
+}
 const net = () => $('#sync').textContent = navigator.onLine?'Tersambung':'Offline';
 addEventListener('online',net); addEventListener('offline',net); net();
 async function run(button, job){
@@ -118,6 +149,8 @@ document.addEventListener('click', e=>{
   if(b.dataset.tab!==undefined){ tab=b.dataset.tab; document.querySelectorAll('[data-tab]').forEach(x=>x.setAttribute('aria-pressed',x===b)); list(); }
   if(b.id==='eye') b.setAttribute('aria-pressed',$('#app').classList.toggle('masked'));
   if(b.dataset.arch && confirm('Arsipkan kategori ini?')) run(b, async()=>{ await api('categories.archive',{id:b.dataset.arch}); await load(); return 'Kategori diarsipkan.'; });
+  if(b.id==='peek'){ const i=$('#pw'), on=i.type==='password'; i.type=on?'text':'password'; b.setAttribute('aria-pressed',on); b.firstElementChild.className='bi bi-eye'+(on?'-slash':''); }
+  if(b.dataset.bud && confirm('Arsipkan anggaran ini?')) run(b, async()=>{ await api('budgets.archive',{id:b.dataset.bud}); await load(); return 'Anggaran diarsipkan.'; });
   if(b.id==='out') run(b, async()=>{ await api('auth.logout'); signOut(); });
   if(b.dataset.void && confirm('Batalkan transaksi ini?')) run(b, async()=>{ await api('transactions.void',{id:b.dataset.void}); await load(); return 'Transaksi dibatalkan.'; });
 });

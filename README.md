@@ -1,0 +1,25 @@
+# ArtoKulo (Fase 1-2, versi awal)
+
+1. Buat Google Spreadsheet privat > Ekstensi > Apps Script, tempel `backend/Code.gs`.
+2. Project Settings > Script Properties: isi `PEPPER` (teks acak panjang, jangan diubah setelahnya) dan `ADMIN_PASSWORD` (min. 10 karakter).
+3. Jalankan fungsi `setup` sekali. Akun awal: `superadmin`.
+4. Deploy > New deployment > Web app; Execute as: Me; Access: Anyone.
+5. Tempel URL `/exec` ke `frontend/config.js`, lalu unggah isi `frontend/` ke GitHub Pages.
+
+Pembaruan: tempel ulang `Code.gs`, jalankan `migrasi2` sekali (instalasi baru: setelah `setup`), lalu Deploy > Manage deployments > New version. Unggah `index.html` dan `style.css`, pertahankan `config.js`.
+
+Pembaruan v3: tempel ulang `Code.gs`, jalankan `migrasi3` sekali (izinkan akses Drive), Deploy > Manage deployments > New version (URL tetap). Unggah ketiga file `frontend/`.
+
+## Sudah ada
+Anggaran, tujuan dan tabungan, avatar, tema per pengguna,
+Design system v1.0, ganti password, tambah/arsip kategori, ubah transaksi,
+Login, Ingat saya, logout, pembatasan percobaan login, izin di backend, isolasi data per user_id, audit log dasar,
+tambah pengguna, tambah rekening, pemasukan/pengeluaran/transfer, batalkan transaksi, saldo, ringkasan bulanan.
+
+## Belum ada
+Kelola role/permission dan pengguna, profil lengkap, reset password, ubah kategori, edit/arsip/penyesuaian saldo,
+filter tanggal/rekening, grafik, Fase 3-6 (aset, kewajiban, piutang, tagihan, investasi, Smart Scan, Help Desk, branding, backup, laporan, PWA).
+
+## Catatan keamanan
+Hash password memakai PBKDF2 1000 iterasi + pepper, jauh di bawah rekomendasi (ratusan ribu iterasi).
+Sebelum dipakai publik, ganti dengan bcrypt/Argon2 yang teruji.
