@@ -12,7 +12,10 @@ Pembaruan v3: tempel ulang `Code.gs`, jalankan `migrasi3` sekali (izinkan akses 
 
 Pembaruan v4: tempel ulang `Code.gs`, jalankan `migrasi4` sekali, Deploy New version, unggah ulang `frontend/`.
 
+Pembaruan v5: tempel ulang `Code.gs`, Deploy New version (tanpa migrasi), unggah semua isi `frontend/` termasuk `ui.js`.
+
 ## Sudah ada
+Hub menu, geser antar menu, notifikasi, menu profil,
 Format ribuan, ubah rekening, tab per bagian, aset, kewajiban, piutang, tagihan, investasi,
 Anggaran, tujuan dan tabungan, avatar, tema per pengguna,
 Design system v1.0, ganti password, tambah/arsip kategori, ubah transaksi,

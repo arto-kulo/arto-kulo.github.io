@@ -1,16 +1,16 @@
 <!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ArtoKulo</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"><link rel="stylesheet" href="style.css"></head><body><main>
-<header><h1>ArtoKulo</h1><span id="sync" role="status"></span></header><p id="msg" role="status"></p>
-<form id="login" data-action="auth.login">
- <label>Username<input name="username" autocomplete="username" required></label>
+<header><h1>ArtoKulo</h1><div class="act"><span id="sync" role="status"></span><button id="bell" aria-label="Notifikasi"><i class="bi bi-bell" aria-hidden="true"></i><span id="count"></span></button><button id="me" aria-label="Profil"><i class="bi bi-person-circle" aria-hidden="true"></i></button><button id="kebab" aria-label="Pilih menu" hidden><i class="bi bi-three-dots-vertical" aria-hidden="true"></i></button></div></header>
+<form id="login" data-action="auth.login" hidden>
+ <label>Username<input name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>
  <label for="pw">Password</label><div class="pw"><input id="pw" name="password" type="password" autocomplete="current-password" required><button type="button" id="peek" class="ghost" aria-label="Tampilkan password" aria-pressed="false"><i class="bi bi-eye" aria-hidden="true"></i></button></div>
  <label><input name="remember" type="checkbox"> Ingat saya</label><button>Masuk</button>
  <p>Lupa password? Hubungi Super Admin.</p>
 </form>
 <div id="app" hidden><nav aria-label="Menu utama"><button data-go="home"><i class="bi bi-house" aria-hidden="true"></i> <br>Beranda</button><button data-go="trx"><i class="bi bi-list-ul" aria-hidden="true"></i> <br>Transaksi</button><button data-go="scan" class="scan"><i class="bi bi-upc-scan" aria-hidden="true"></i> <br>Smart Scan</button><button data-go="budget"><i class="bi bi-pie-chart" aria-hidden="true"></i> <br>Anggaran</button><button data-go="more"><i class="bi bi-grid" aria-hidden="true"></i> <br>Lainnya</button></nav>
 <div data-view="home"><p id="hello"></p>
- <div class="hero">Total saldo<strong id="total"></strong><span id="month"></span><br><span id="net"></span><button id="eye" aria-pressed="false">Sembunyikan nominal</button></div>
- <div class="quick"><button data-new="Income"><i class="bi bi-arrow-down-circle" aria-hidden="true"></i> <br>Pemasukan</button><button data-new="Expense"><i class="bi bi-arrow-up-circle" aria-hidden="true"></i> <br>Pengeluaran</button><button data-new="Transfer"><i class="bi bi-arrow-left-right" aria-hidden="true"></i> <br>Transfer</button><button data-go="more"><i class="bi bi-wallet2" aria-hidden="true"></i> <br>Rekening</button></div></div>
+ <div class="hero">Total saldo<strong id="total"></strong><span id="month"></span><br><span id="net"></span><button id="eye" aria-pressed="false" aria-label="Sembunyikan nominal"><i class="bi bi-eye" aria-hidden="true"></i></button></div>
+ <div class="quick"><button data-new="Income"><i class="bi bi-arrow-down-circle" aria-hidden="true"></i> <br>Pemasukan</button><button data-new="Expense"><i class="bi bi-arrow-up-circle" aria-hidden="true"></i> <br>Pengeluaran</button><button data-new="Transfer"><i class="bi bi-arrow-left-right" aria-hidden="true"></i> <br>Transfer</button><button data-go="more"><i class="bi bi-wallet2" aria-hidden="true"></i> <br>Rekening</button></div><section id="recent"><h2>Transaksi terbaru</h2><ul id="rlist"></ul></section></div>
 <div data-view="catat" hidden><section><h2 id="ttl">Catat transaksi</h2><form id="tf" data-action="transactions.create">
    <label>Jenis<select name="transaction_type" id="type"><option value="Expense">Pengeluaran</option><option value="Income">Pemasukan</option><option value="Transfer">Transfer</option></select></label>
    <label>Tanggal<input name="transaction_date" type="date" required></label>
@@ -30,11 +30,18 @@
    <label>Jenis<select name="account_type"><option value="Bank">Bank</option><option value="E-Wallet">E-wallet</option><option value="Cash">Tunai</option></select></label>
    <label>Saldo awal (Rp)<input name="opening_balance" class="rp" inputmode="numeric" min="0" step="1" value="0" required></label><button>Tambah rekening</button><button type="button" id="acancel" class="ghost" hidden>Batal ubah</button></form></section>
  <section><h2>Kategori</h2><ul id="cats"></ul><form data-action="categories.create"><label>Nama kategori<input name="category_name" maxlength="40" required></label><label>Jenis<select name="category_type"><option value="Expense">Pengeluaran</option><option value="Income">Pemasukan</option></select></label><button>Tambah kategori</button></form></section>
- <section><h2>Profil</h2><img id="ava" class="ava" alt="Foto profil" hidden><label>Foto profil<input type="file" id="photo" accept="image/*"></label><label>Tema<select id="theme"><option value="">Ikuti sistem</option><option value="light">Terang</option><option value="dark">Gelap</option></select></label><form data-action="auth.changePassword"><label>Password lama<input type="password" name="old_password" autocomplete="current-password" required></label><label>Password baru (min. 10)<input type="password" name="new_password" autocomplete="new-password" required></label><label>Ulangi password baru<input type="password" name="confirm_password" autocomplete="new-password" required></label><button>Ganti password</button></form><button id="out" class="ghost"><i class="bi bi-box-arrow-right" aria-hidden="true"></i> Keluar</button></section>
  <section id="admin" hidden><h2>Tambah pengguna</h2><form data-action="users.create">
    <label>Nama lengkap<input name="full_name" required></label><label>Username<input name="username" required></label>
    <label>Password awal<input name="password" type="password" minlength="10" autocomplete="new-password" required></label><button>Tambah pengguna</button></form></section>
 </div></div></main>
+<dialog id="profile" aria-label="Profil"><button type="button" class="ghost x" aria-label="Tutup"><i class="bi bi-x-lg" aria-hidden="true"></i></button><h2>Profil</h2><img id="ava" class="ava" alt="Foto profil" hidden><label>Foto profil<input type="file" id="photo" accept="image/*"></label><p>Username: <b id="uname"></b></p>
+<form id="pf" data-action="profile.update"><label>Nama lengkap<input name="full_name" required></label><label>Email<input name="email" type="email"></label><label>No. HP<input name="phone" inputmode="tel"></label><button>Simpan data diri</button></form>
+<details><summary>Ganti password</summary><form data-action="auth.changePassword"><label>Password lama<input type="password" name="old_password" autocomplete="current-password" required></label><label>Password baru (min. 10)<input type="password" name="new_password" autocomplete="new-password" required></label><label>Ulangi password baru<input type="password" name="confirm_password" autocomplete="new-password" required></label><button>Ganti password</button></form></details><label>Tema<select id="theme"><option value="">Ikuti sistem</option><option value="light">Terang</option><option value="dark">Gelap</option></select></label><button id="out" class="ghost"><i class="bi bi-box-arrow-right" aria-hidden="true"></i> Keluar</button></dialog>
+<dialog id="notif" aria-label="Notifikasi"><button type="button" class="ghost x" aria-label="Tutup"><i class="bi bi-x-lg" aria-hidden="true"></i></button><h2>Notifikasi</h2><ul id="nlist"></ul></dialog>
+<dialog id="menu" aria-label="Pilih menu"><button type="button" class="ghost x" aria-label="Tutup"><i class="bi bi-x-lg" aria-hidden="true"></i></button><div></div></dialog>
+<dialog id="toast" aria-label="Pesan"><button type="button" class="ghost x" aria-label="Tutup"><i class="bi bi-x-lg" aria-hidden="true"></i></button><p id="msg" role="status"></p></dialog>
+<dialog id="ask" aria-label="Konfirmasi"><p></p><button id="yes">Ya, lanjutkan</button><button class="ghost x">Batal</button></dialog>
+<div id="load" role="status" aria-label="Memuat"><i class="bi bi-arrow-repeat" aria-hidden="true"></i></div>
 <script src="config.js"></script>
 <script>
 const $ = s => document.querySelector(s);
@@ -48,7 +55,7 @@ async function api(action, payload={}){
   if(!r.success){ if(r.error.code==='SESSION_EXPIRED') signOut(); throw new Error(r.error.message); }
   return r.data;
 }
-function signOut(){ document.querySelectorAll('form').forEach(clearEdit); document.querySelectorAll('ul').forEach(u=>u.textContent=''); $('#net').textContent=''; show('home'); $('#ava').removeAttribute('src'); $('#ava').hidden=true; $('#pw').type='password'; $('#peek').setAttribute('aria-pressed',false); $('#peek i').className='bi bi-eye'; ['#buds','#goals','#cats'].forEach(s=>$(s).textContent=''); token=null; data=null; localStorage.removeItem('ak'); sessionStorage.removeItem('ak'); $('#app').hidden=true; $('#login').hidden=false; document.querySelectorAll('form').forEach(f=>f.reset()); ['#accs','#trx','#total','#hello','#month'].forEach(s=>$(s).textContent=''); }
+function signOut(){ uiOut(); document.querySelectorAll('form').forEach(clearEdit); document.querySelectorAll('ul').forEach(u=>u.textContent=''); $('#net').textContent=''; show('home'); $('#ava').removeAttribute('src'); $('#ava').hidden=true; $('#pw').type='password'; $('#peek').setAttribute('aria-pressed',false); $('#peek i').className='bi bi-eye'; ['#buds','#goals','#cats'].forEach(s=>$(s).textContent=''); token=null; data=null; localStorage.removeItem('ak'); sessionStorage.removeItem('ak'); $('#app').hidden=true; $('#login').hidden=false; document.querySelectorAll('form').forEach(f=>f.reset()); ['#accs','#trx','#total','#hello','#month'].forEach(s=>$(s).textContent=''); }
 function fields(){
   const t = $('#type').value, move = t==='Transfer';
   $('#dest').hidden=!move; $('#cat').hidden=move;
@@ -66,7 +73,7 @@ async function load(){
   if(data.theme){ const v={Light:'light',Dark:'dark',System:''}[data.theme]; $('#theme').value=v; localStorage.setItem('ak-theme',v); theme(v); }
   if(data.hasAvatar && !$('#ava').src) api('avatar.get').then(r=>avatar(r.data)).catch(e=>$('#msg').textContent=e.message);
   document.querySelectorAll('.acc').forEach(s=>s.innerHTML=data.accounts.map(a=>`<option value="${esc(a.account_id)}">${esc(a.account_name)}</option>`).join(''));
-  $('#t-admin').hidden=!data.perms.includes('users.create'); extra();
+  extra(); ui();
   $('[name=transaction_date]').value ||= new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Jakarta'});
   fields();
 }
@@ -76,10 +83,11 @@ function list(){
   const name = (arr,key,v,label) => esc(arr.find(x=>x[key]===v)?.[label] || '');
   $('#trx').innerHTML = (data?.transactions||[]).filter(t=>!tab||t.transaction_type===tab).map(t=>{
     const head = t.transaction_date!==day ? `<li><h3>${esc(day=t.transaction_date)}</h3></li>` : '';
-    return head+`<li class="${esc(t.transaction_type)}">${TYPE[t.transaction_type]} <b class="money">${rp(t.amount)}</b><br><small>${name(data.accounts,'account_id',t.account_id||t.destination_account_id,'account_name')} ${name(data.categories,'category_id',t.category_id,'category_name')} ${esc(t.description)}</small><br>${['Savings','Adjustment'].includes(t.transaction_type)?'':`<button class="ghost" data-edit="${esc(t.transaction_id)}" aria-label="Ubah ${TYPE[t.transaction_type]} ${rp(t.amount)}">Ubah</button>`} <button class="ghost" data-void="${esc(t.transaction_id)}" aria-label="Batalkan ${TYPE[t.transaction_type]} ${rp(t.amount)}">Batalkan</button></li>`;
+    return head+`<li data-id="${esc(t.transaction_id)}" tabindex="-1" class="${esc(t.transaction_type)}">${TYPE[t.transaction_type]} <b class="money">${rp(t.amount)}</b><br><small>${name(data.accounts,'account_id',t.account_id||t.destination_account_id,'account_name')} ${name(data.categories,'category_id',t.category_id,'category_name')} ${esc(t.description)}</small><br>${['Savings','Adjustment'].includes(t.transaction_type)?'':`<button class="ghost" data-edit="${esc(t.transaction_id)}" aria-label="Ubah ${TYPE[t.transaction_type]} ${rp(t.amount)}">Ubah</button>`} <button class="ghost" data-void="${esc(t.transaction_id)}" aria-label="Batalkan ${TYPE[t.transaction_type]} ${rp(t.amount)}">Batalkan</button></li>`;
   }).join('') || '<li>Belum ada transaksi.</li>';
 }
 function show(v){
+  onShow(v);
   document.querySelectorAll('[data-view]').forEach(e=>e.hidden=e.dataset.view!==v);
   document.querySelectorAll('nav [data-go]').forEach(b=>b.toggleAttribute('aria-current',b.dataset.go===v));
 }
@@ -98,7 +106,7 @@ $('#theme').onchange=e=>{
   const v=e.target.value; localStorage.setItem('ak-theme',v); theme(v);
   run(e.target, async()=>{ const t={light:'Light',dark:'Dark','':'System'}[v]; await api('settings.save',{theme:t}); data.theme=t; return 'Tema tersimpan.'; });
 };
-function avatar(b64){ if(b64){ $('#ava').src='data:image/jpeg;base64,'+b64; $('#ava').hidden=false; } }
+function avatar(b64){ if(b64){ $('#ava').src='data:image/jpeg;base64,'+b64; $('#ava').hidden=false; $('#me').innerHTML=`<img src="${$('#ava').src}" alt="">`; } }
 async function shrink(file){
   const img = await createImageBitmap(file).catch(()=>{ throw new Error('Format gambar tidak bisa dibaca browser. Gunakan JPG, PNG, atau WebP.'); });
   for(let side=512; side>=128; side=Math.round(side*.75)){
@@ -121,11 +129,12 @@ function plan(){
   const today = new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Jakarta'});
   $('[name=period]').value ||= today.slice(0,7); $('[name=contribution_date]').value ||= today;
 }
-const net = () => $('#sync').textContent = navigator.onLine?'Tersambung':'Offline';
-addEventListener('online',net); addEventListener('offline',net); net();
+const net = busy => { const [i,l] = !navigator.onLine?['wifi-off','Offline']:busy===true?['arrow-repeat spin','Menyimpan']:['cloud-check','Tersinkron'];
+  $('#sync').innerHTML=`<i class="bi bi-${i}" aria-hidden="true"></i><span class="sr">${l}</span>`; $('#sync').title=l; };
+addEventListener('online',()=>net()); addEventListener('offline',()=>net()); net();
 async function run(button, job){
-  $('#sync').textContent='Memproses…';
-  button.disabled=true; $('#msg').textContent='Memproses…';
+  net(true); $('#msg').textContent='';
+  button.disabled=true;
   try{ const done = await job(); $('#msg').textContent = done||''; }
   catch(e){ $('#msg').textContent = e instanceof TypeError ? 'Koneksi gagal. Data belum dipastikan tersimpan; muat ulang sebelum mencoba lagi.' : e.message; }
   button.disabled=false; net();
@@ -150,11 +159,11 @@ document.addEventListener('click', e=>{
   if(b.id==='cancel'){ compose('Expense'); show('trx'); }
   if(b.dataset.tab!==undefined){ tab=b.dataset.tab; document.querySelectorAll('[data-tab]').forEach(x=>x.setAttribute('aria-pressed',x===b)); list(); }
   if(b.id==='eye') b.setAttribute('aria-pressed',$('#app').classList.toggle('masked'));
-  if(b.dataset.arch && confirm('Arsipkan kategori ini?')) run(b, async()=>{ await api('categories.archive',{id:b.dataset.arch}); await load(); return 'Kategori diarsipkan.'; });
+  if(b.dataset.arch) run(b, async()=>{ await api('categories.archive',{id:b.dataset.arch}); await load(); return 'Kategori diarsipkan.'; });
   if(b.id==='peek'){ const i=$('#pw'), on=i.type==='password'; i.type=on?'text':'password'; b.setAttribute('aria-pressed',on); b.firstElementChild.className='bi bi-eye'+(on?'-slash':''); }
-  if(b.dataset.bud && confirm('Arsipkan anggaran ini?')) run(b, async()=>{ await api('budgets.archive',{id:b.dataset.bud}); await load(); return 'Anggaran diarsipkan.'; });
+  if(b.dataset.bud) run(b, async()=>{ await api('budgets.archive',{id:b.dataset.bud}); await load(); return 'Anggaran diarsipkan.'; });
   if(b.id==='out') run(b, async()=>{ await api('auth.logout'); signOut(); });
-  if(b.dataset.void && confirm('Batalkan transaksi ini?')) run(b, async()=>{ await api('transactions.void',{id:b.dataset.void}); await load(); return 'Transaksi dibatalkan.'; });
+  if(b.dataset.void) run(b, async()=>{ await api('transactions.void',{id:b.dataset.void}); await load(); return 'Transaksi dibatalkan.'; });
 });
 $('#type').onchange=fields;
 const fmt = v => { const d=String(v).split(',')[0].replace(/\D/g,'').slice(0,15); return d?Number(d).toLocaleString('id-ID'):''; };
@@ -171,14 +180,6 @@ for(const [k,[title,val,date]] of Object.entries(KINDS)) $('[data-view=more]').i
 ${date?`<label>${date}<input type="date" name="date" required></label>`:''}
 ${k==='bills'?'<label>Bayar dari<select name="account_id" class="acc" required></select></label><label>Kategori<select name="category_id" class="ecat" required></select></label><label>Pengulangan<select name="recurrence"><option value="Once">Sekali</option><option value="Monthly">Bulanan</option></select></label>':''}
 <button>Simpan ${title.toLowerCase()}</button><button type="button" class="ghost" data-clear hidden>Batal ubah</button></form></section>`);
-function tabify(view){
-  const bar=document.createElement('div'); bar.className='tabs'; bar.setAttribute('role','group'); bar.setAttribute('aria-label','Pilih bagian');
-  const secs=[...view.querySelectorAll(':scope>section')];
-  const pick=i=>secs.forEach((s,j)=>{ s.hidden=i!==j; bar.children[j].setAttribute('aria-pressed',i===j); });
-  secs.forEach((s,i)=>{ const b=document.createElement('button'); b.type='button'; b.textContent=s.querySelector('h2').textContent; b.onclick=()=>pick(i); if(s.id==='admin') b.id='t-admin'; bar.append(b); });
-  view.prepend(bar); pick(0);
-}
-document.querySelectorAll('[data-view=budget],[data-view=more]').forEach(tabify);
 function clearEdit(f){
   f.reset(); delete f.dataset.id; delete f.dataset.seen;
   if(f.id==='af'){ f.dataset.action='accounts.create'; $('#acancel').hidden=true; f.opening_balance.parentElement.firstChild.textContent='Saldo awal (Rp)'; }
@@ -198,7 +199,6 @@ function extra(){
 document.addEventListener('click', e=>{
   const b=e.target.closest('button'); if(!b) return;
   const after = msg => async()=>{ await load(); return msg; };
-  if(b.dataset.go==='more' && b.closest('.quick')) $('[data-view=more] .tabs button').click();
   if(b.dataset.acc){ const a=data.accounts.find(x=>x.account_id===b.dataset.acc), f=$('#af'); clearEdit(f);
     Object.assign(f.dataset,{id:a.account_id,seen:a.balance,action:'accounts.update'});
     f.account_name.value=a.account_name; f.account_type.value=a.account_type; f.opening_balance.value=fmt(Math.max(0,a.balance));
@@ -209,8 +209,7 @@ document.addEventListener('click', e=>{
     if(f.elements.date) f.elements.date.value=x.date;
     if(k==='bills') ['account_id','category_id','recurrence'].forEach(n=>f.elements[n].value=x[n]);
     f.querySelector('[data-clear]').hidden=false; f.elements.name.focus(); }
-  if(b.dataset.del && confirm('Arsipkan data ini?')) run(b, async()=>{ await api(b.dataset.del+'.archive',{id:b.dataset.id}); return after('Diarsipkan.')(); });
-  if(b.dataset.pay && confirm('Catat pembayaran tagihan ini sebagai pengeluaran?')) run(b, async()=>{ await api('bills.pay',{id:b.dataset.pay,seen:data.items.bills.find(x=>x.id===b.dataset.pay).date}); return after('Tagihan dibayar.')(); });
+  if(b.dataset.del) run(b, async()=>{ await api(b.dataset.del+'.archive',{id:b.dataset.id}); return after('Diarsipkan.')(); });
+  if(b.dataset.pay) run(b, async()=>{ await api('bills.pay',{id:b.dataset.pay,seen:data.items.bills.find(x=>x.id===b.dataset.pay).date}); return after('Tagihan dibayar.')(); });
 });
-if(token) run($('#login button'), load);
-</script></body></html>
+</script><script src="ui.js"></script></body></html>
