@@ -9,26 +9,26 @@
 </form>
 <div id="app" hidden><nav aria-label="Menu utama"><button data-go="home"><i class="bi bi-house" aria-hidden="true"></i> <br>Beranda</button><button data-go="trx"><i class="bi bi-list-ul" aria-hidden="true"></i> <br>Transaksi</button><button data-go="scan" class="scan"><i class="bi bi-upc-scan" aria-hidden="true"></i> <br>Smart Scan</button><button data-go="budget"><i class="bi bi-pie-chart" aria-hidden="true"></i> <br>Anggaran</button><button data-go="more"><i class="bi bi-grid" aria-hidden="true"></i> <br>Lainnya</button></nav>
 <div data-view="home"><p id="hello"></p>
- <div class="hero">Total saldo<strong id="total"></strong><span id="month"></span><button id="eye" aria-pressed="false">Sembunyikan nominal</button></div>
+ <div class="hero">Total saldo<strong id="total"></strong><span id="month"></span><br><span id="net"></span><button id="eye" aria-pressed="false">Sembunyikan nominal</button></div>
  <div class="quick"><button data-new="Income"><i class="bi bi-arrow-down-circle" aria-hidden="true"></i> <br>Pemasukan</button><button data-new="Expense"><i class="bi bi-arrow-up-circle" aria-hidden="true"></i> <br>Pengeluaran</button><button data-new="Transfer"><i class="bi bi-arrow-left-right" aria-hidden="true"></i> <br>Transfer</button><button data-go="more"><i class="bi bi-wallet2" aria-hidden="true"></i> <br>Rekening</button></div></div>
 <div data-view="catat" hidden><section><h2 id="ttl">Catat transaksi</h2><form id="tf" data-action="transactions.create">
    <label>Jenis<select name="transaction_type" id="type"><option value="Expense">Pengeluaran</option><option value="Income">Pemasukan</option><option value="Transfer">Transfer</option></select></label>
    <label>Tanggal<input name="transaction_date" type="date" required></label>
-   <label>Nominal (Rp)<input name="amount" type="number" min="1" step="1" required></label>
+   <label>Nominal (Rp)<input name="amount" class="rp" inputmode="numeric" min="1" step="1" required></label>
    <label>Dari/ke rekening<select name="account_id" class="acc" required></select></label>
    <label id="dest">Rekening tujuan<select name="destination_account_id" class="acc"></select></label>
    <label id="cat">Kategori<select name="category_id"></select></label>
    <label>Keterangan<input name="description" maxlength="200"></label><button>Simpan transaksi</button><button type="button" id="cancel" class="ghost" hidden>Batal ubah</button></form></section></div>
 <div data-view="trx" hidden><section><h2>Transaksi</h2><div class="tabs" role="group" aria-label="Saring jenis"><button data-tab="" aria-pressed="true">Semua</button><button data-tab="Income">Masuk</button><button data-tab="Expense">Keluar</button><button data-tab="Transfer">Transfer</button></div><p>30 transaksi terbaru.</p><ul id="trx"></ul></section></div>
 <div data-view="scan" hidden><section><h2>Smart Scan</h2><p>Belum tersedia. Akan dibuat pada Tahap 4.</p></section></div>
-<div data-view="budget" hidden class="grid">
-<section><h2>Anggaran</h2><ul id="buds"></ul><form data-action="budgets.save"><label>Bulan<input type="month" name="period" required></label><label>Kategori<select name="category_id" id="bcat" required></select></label><label>Batas (Rp)<input type="number" name="amount" min="1" required></label><button>Simpan anggaran</button></form></section>
-<section><h2>Tujuan keuangan</h2><ul id="goals"></ul><form data-action="goals.create"><label>Nama tujuan<input name="goal_name" maxlength="60" required></label><label>Target (Rp)<input type="number" name="target_amount" min="1" required></label><label>Tenggat<input type="date" name="target_date" required></label><button>Tambah tujuan</button></form></section>
-<section><h2>Tambah tabungan</h2><p>Nominal dikurangkan dari saldo rekening.</p><form data-action="contributions.create"><label>Tujuan<select name="goal_id" id="gsel" required></select></label><label>Dari rekening<select name="account_id" class="acc" required></select></label><label>Nominal (Rp)<input type="number" name="amount" min="1" required></label><label>Tanggal<input type="date" name="contribution_date" required></label><button>Simpan tabungan</button></form></section></div>
-<div data-view="more" hidden class="grid">
- <section><h2>Rekening</h2><ul id="accs"></ul><form data-action="accounts.create"><label>Nama rekening<input name="account_name" required></label>
+<div data-view="budget" hidden>
+<section><h2>Anggaran</h2><ul id="buds"></ul><form data-action="budgets.save"><label>Bulan<input type="month" name="period" required></label><label>Kategori<select name="category_id" id="bcat" required></select></label><label>Batas (Rp)<input class="rp" inputmode="numeric" name="amount" min="1" required></label><button>Simpan anggaran</button></form></section>
+<section><h2>Tujuan keuangan</h2><ul id="goals"></ul><form data-action="goals.create"><label>Nama tujuan<input name="goal_name" maxlength="60" required></label><label>Target (Rp)<input class="rp" inputmode="numeric" name="target_amount" min="1" required></label><label>Tenggat<input type="date" name="target_date" required></label><button>Tambah tujuan</button></form></section>
+<section><h2>Tambah tabungan</h2><p>Nominal dikurangkan dari saldo rekening.</p><form data-action="contributions.create"><label>Tujuan<select name="goal_id" id="gsel" required></select></label><label>Dari rekening<select name="account_id" class="acc" required></select></label><label>Nominal (Rp)<input class="rp" inputmode="numeric" name="amount" min="1" required></label><label>Tanggal<input type="date" name="contribution_date" required></label><button>Simpan tabungan</button></form></section></div>
+<div data-view="more" hidden>
+ <section><h2>Rekening</h2><ul id="accs"></ul><form id="af" data-action="accounts.create"><label>Nama rekening<input name="account_name" required></label>
    <label>Jenis<select name="account_type"><option value="Bank">Bank</option><option value="E-Wallet">E-wallet</option><option value="Cash">Tunai</option></select></label>
-   <label>Saldo awal (Rp)<input name="opening_balance" type="number" min="0" step="1" value="0" required></label><button>Tambah rekening</button></form></section>
+   <label>Saldo awal (Rp)<input name="opening_balance" class="rp" inputmode="numeric" min="0" step="1" value="0" required></label><button>Tambah rekening</button><button type="button" id="acancel" class="ghost" hidden>Batal ubah</button></form></section>
  <section><h2>Kategori</h2><ul id="cats"></ul><form data-action="categories.create"><label>Nama kategori<input name="category_name" maxlength="40" required></label><label>Jenis<select name="category_type"><option value="Expense">Pengeluaran</option><option value="Income">Pemasukan</option></select></label><button>Tambah kategori</button></form></section>
  <section><h2>Profil</h2><img id="ava" class="ava" alt="Foto profil" hidden><label>Foto profil<input type="file" id="photo" accept="image/*"></label><label>Tema<select id="theme"><option value="">Ikuti sistem</option><option value="light">Terang</option><option value="dark">Gelap</option></select></label><form data-action="auth.changePassword"><label>Password lama<input type="password" name="old_password" autocomplete="current-password" required></label><label>Password baru (min. 10)<input type="password" name="new_password" autocomplete="new-password" required></label><label>Ulangi password baru<input type="password" name="confirm_password" autocomplete="new-password" required></label><button>Ganti password</button></form><button id="out" class="ghost"><i class="bi bi-box-arrow-right" aria-hidden="true"></i> Keluar</button></section>
  <section id="admin" hidden><h2>Tambah pengguna</h2><form data-action="users.create">
@@ -40,7 +40,7 @@
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#'+c.charCodeAt(0)+';');
 const rp = n => new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(n);
-const TYPE = {Income:'Pemasukan',Expense:'Pengeluaran',Transfer:'Transfer',Savings:'Tabungan'};
+const TYPE = {Income:'Pemasukan',Expense:'Pengeluaran',Transfer:'Transfer',Savings:'Tabungan',Adjustment:'Penyesuaian'};
 let data, token = localStorage.getItem('ak') || sessionStorage.getItem('ak');
 async function api(action, payload={}){
   // text/plain menghindari preflight CORS pada Apps Script
@@ -48,7 +48,7 @@ async function api(action, payload={}){
   if(!r.success){ if(r.error.code==='SESSION_EXPIRED') signOut(); throw new Error(r.error.message); }
   return r.data;
 }
-function signOut(){ show('home'); $('#ava').removeAttribute('src'); $('#ava').hidden=true; $('#pw').type='password'; $('#peek').setAttribute('aria-pressed',false); $('#peek i').className='bi bi-eye'; ['#buds','#goals','#cats'].forEach(s=>$(s).textContent=''); token=null; data=null; localStorage.removeItem('ak'); sessionStorage.removeItem('ak'); $('#app').hidden=true; $('#login').hidden=false; document.querySelectorAll('form').forEach(f=>f.reset()); ['#accs','#trx','#total','#hello','#month'].forEach(s=>$(s).textContent=''); }
+function signOut(){ document.querySelectorAll('form').forEach(clearEdit); document.querySelectorAll('ul').forEach(u=>u.textContent=''); $('#net').textContent=''; show('home'); $('#ava').removeAttribute('src'); $('#ava').hidden=true; $('#pw').type='password'; $('#peek').setAttribute('aria-pressed',false); $('#peek i').className='bi bi-eye'; ['#buds','#goals','#cats'].forEach(s=>$(s).textContent=''); token=null; data=null; localStorage.removeItem('ak'); sessionStorage.removeItem('ak'); $('#app').hidden=true; $('#login').hidden=false; document.querySelectorAll('form').forEach(f=>f.reset()); ['#accs','#trx','#total','#hello','#month'].forEach(s=>$(s).textContent=''); }
 function fields(){
   const t = $('#type').value, move = t==='Transfer';
   $('#dest').hidden=!move; $('#cat').hidden=move;
@@ -60,13 +60,13 @@ async function load(){
   $('#hello').textContent='Halo, '+data.name;
   $('#total').textContent=rp(data.accounts.reduce((s,a)=>s+a.balance,0));
   $('#month').textContent=`Bulan ini: pemasukan ${rp(data.income)}, pengeluaran ${rp(data.expense)}, selisih ${rp(data.income-data.expense)}`;
-  $('#accs').innerHTML = data.accounts.map(a=>`<li>${esc(a.account_name)} <b class="money">${rp(a.balance)}</b></li>`).join('') || '<li>Belum ada rekening.</li>';
+  $('#accs').innerHTML = data.accounts.map(a=>`<li>${esc(a.account_name)} <b class="money">${rp(a.balance)}</b><br><button class="ghost" data-acc="${esc(a.account_id)}" aria-label="Ubah ${esc(a.account_name)}">Ubah</button></li>`).join('') || '<li>Belum ada rekening.</li>';
   $('#cats').innerHTML = data.categories.map(c=>`<li>${esc(c.category_name)} (${TYPE[c.category_type]}) ${c.user_id?`<button class="ghost" data-arch="${esc(c.category_id)}" aria-label="Arsipkan ${esc(c.category_name)}">Arsipkan</button>`:''}</li>`).join('');
   list(); plan();
   if(data.theme){ const v={Light:'light',Dark:'dark',System:''}[data.theme]; $('#theme').value=v; localStorage.setItem('ak-theme',v); theme(v); }
   if(data.hasAvatar && !$('#ava').src) api('avatar.get').then(r=>avatar(r.data)).catch(e=>$('#msg').textContent=e.message);
   document.querySelectorAll('.acc').forEach(s=>s.innerHTML=data.accounts.map(a=>`<option value="${esc(a.account_id)}">${esc(a.account_name)}</option>`).join(''));
-  $('#admin').hidden=!data.perms.includes('users.create');
+  $('#t-admin').hidden=!data.perms.includes('users.create'); extra();
   $('[name=transaction_date]').value ||= new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Jakarta'});
   fields();
 }
@@ -76,7 +76,7 @@ function list(){
   const name = (arr,key,v,label) => esc(arr.find(x=>x[key]===v)?.[label] || '');
   $('#trx').innerHTML = (data?.transactions||[]).filter(t=>!tab||t.transaction_type===tab).map(t=>{
     const head = t.transaction_date!==day ? `<li><h3>${esc(day=t.transaction_date)}</h3></li>` : '';
-    return head+`<li class="${esc(t.transaction_type)}">${TYPE[t.transaction_type]} <b class="money">${rp(t.amount)}</b><br><small>${name(data.accounts,'account_id',t.account_id,'account_name')} ${name(data.categories,'category_id',t.category_id,'category_name')} ${esc(t.description)}</small><br>${t.transaction_type==='Savings'?'':`<button class="ghost" data-edit="${esc(t.transaction_id)}" aria-label="Ubah ${TYPE[t.transaction_type]} ${rp(t.amount)}">Ubah</button>`} <button class="ghost" data-void="${esc(t.transaction_id)}" aria-label="Batalkan ${TYPE[t.transaction_type]} ${rp(t.amount)}">Batalkan</button></li>`;
+    return head+`<li class="${esc(t.transaction_type)}">${TYPE[t.transaction_type]} <b class="money">${rp(t.amount)}</b><br><small>${name(data.accounts,'account_id',t.account_id||t.destination_account_id,'account_name')} ${name(data.categories,'category_id',t.category_id,'category_name')} ${esc(t.description)}</small><br>${['Savings','Adjustment'].includes(t.transaction_type)?'':`<button class="ghost" data-edit="${esc(t.transaction_id)}" aria-label="Ubah ${TYPE[t.transaction_type]} ${rp(t.amount)}">Ubah</button>`} <button class="ghost" data-void="${esc(t.transaction_id)}" aria-label="Batalkan ${TYPE[t.transaction_type]} ${rp(t.amount)}">Batalkan</button></li>`;
   }).join('') || '<li>Belum ada transaksi.</li>';
 }
 function show(v){
@@ -87,7 +87,7 @@ function compose(type, t){
   const f=$('#tf'); f.reset(); editing=t||null;
   $('#type').value=type; fields();
   f.elements.transaction_date.value = new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Jakarta'});
-  if(t) ['transaction_date','amount','account_id','destination_account_id','category_id','description'].forEach(k=>{ if(t[k]) f.elements[k].value=t[k]; });
+  if(t) ['transaction_date','amount','account_id','destination_account_id','category_id','description'].forEach(k=>{ if(t[k]) f.elements[k].value = k==='amount'?fmt(t[k]):t[k]; });
   f.dataset.action = t?'transactions.update':'transactions.create';
   $('#ttl').textContent = t?'Ubah transaksi':'Catat transaksi'; $('#cancel').hidden=!t;
   show('catat');
@@ -135,9 +135,11 @@ document.addEventListener('submit', e=>{
   const f=e.target, action=f.dataset.action, p=Object.fromEntries(new FormData(f));
   run(e.submitter || f.querySelector('button'), async()=>{
     if(action==='transactions.update'){ p.id=editing.transaction_id; p.updated_at=editing.updated_at; }
+    f.querySelectorAll('.rp').forEach(i=>p[i.name]=i.value.replace(/\D/g,''));
+    if(f.dataset.id){ p.id=f.dataset.id; p.seen=f.dataset.seen; }
     const r = await api(action,p);
     if(action==='auth.login'){ token=r.token; (p.remember?localStorage:sessionStorage).setItem('ak',token); f.reset(); await load(); return; }
-    f.reset(); await load(); if(f.id==='tf'){ compose('Expense'); show('trx'); } return 'Tersimpan di server.';
+    clearEdit(f); await load(); if(f.id==='tf'){ compose('Expense'); show('trx'); } return 'Tersimpan di server.';
   });
 });
 document.addEventListener('click', e=>{
@@ -155,5 +157,60 @@ document.addEventListener('click', e=>{
   if(b.dataset.void && confirm('Batalkan transaksi ini?')) run(b, async()=>{ await api('transactions.void',{id:b.dataset.void}); await load(); return 'Transaksi dibatalkan.'; });
 });
 $('#type').onchange=fields;
+const fmt = v => { const d=String(v).split(',')[0].replace(/\D/g,'').slice(0,15); return d?Number(d).toLocaleString('id-ID'):''; };
+document.addEventListener('input', e=>{
+  const i=e.target; if(!i.classList.contains('rp')) return;
+  const before=i.value.slice(0,i.selectionStart).replace(/\D/g,'').length;
+  i.value=fmt(i.value);
+  let pos=0, n=0; while(pos<i.value.length && n<before) if(/\d/.test(i.value[pos++])) n++;
+  i.setSelectionRange(pos,pos);
+});
+const KINDS = {assets:['Aset','Nilai saat ini','Tanggal perolehan'], liabilities:['Kewajiban','Sisa kewajiban','Jatuh tempo'], receivables:['Piutang','Sisa piutang','Jatuh tempo'], bills:['Tagihan','Nominal','Jatuh tempo'], investments:['Investasi','Nilai saat ini (awal = modal)','']};
+for(const [k,[title,val,date]] of Object.entries(KINDS)) $('[data-view=more]').insertAdjacentHTML('beforeend',`<section id="s-${k}"><h2>${title}</h2><ul id="l-${k}"></ul><form id="f-${k}" data-action="${k}.save">
+<label>Nama<input name="name" maxlength="60" required></label><label>${val} (Rp)<input name="value" class="rp" inputmode="numeric" required></label>
+${date?`<label>${date}<input type="date" name="date" required></label>`:''}
+${k==='bills'?'<label>Bayar dari<select name="account_id" class="acc" required></select></label><label>Kategori<select name="category_id" class="ecat" required></select></label><label>Pengulangan<select name="recurrence"><option value="Once">Sekali</option><option value="Monthly">Bulanan</option></select></label>':''}
+<button>Simpan ${title.toLowerCase()}</button><button type="button" class="ghost" data-clear hidden>Batal ubah</button></form></section>`);
+function tabify(view){
+  const bar=document.createElement('div'); bar.className='tabs'; bar.setAttribute('role','group'); bar.setAttribute('aria-label','Pilih bagian');
+  const secs=[...view.querySelectorAll(':scope>section')];
+  const pick=i=>secs.forEach((s,j)=>{ s.hidden=i!==j; bar.children[j].setAttribute('aria-pressed',i===j); });
+  secs.forEach((s,i)=>{ const b=document.createElement('button'); b.type='button'; b.textContent=s.querySelector('h2').textContent; b.onclick=()=>pick(i); if(s.id==='admin') b.id='t-admin'; bar.append(b); });
+  view.prepend(bar); pick(0);
+}
+document.querySelectorAll('[data-view=budget],[data-view=more]').forEach(tabify);
+function clearEdit(f){
+  f.reset(); delete f.dataset.id; delete f.dataset.seen;
+  if(f.id==='af'){ f.dataset.action='accounts.create'; $('#acancel').hidden=true; f.opening_balance.parentElement.firstChild.textContent='Saldo awal (Rp)'; }
+  const c=f.querySelector('[data-clear]'); if(c) c.hidden=true;
+}
+function extra(){
+  document.querySelectorAll('.ecat').forEach(s=>s.innerHTML=$('#bcat').innerHTML);
+  const today=new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Jakarta'});
+  for(const k of Object.keys(KINDS)) $('#l-'+k).innerHTML=(data.items[k]||[]).map(x=>{
+    const days=Math.round((Date.parse(x.date)-Date.parse(today))/864e5);
+    const due = k==='bills' ? (days<0?`Terlambat ${-days} hari`:`Jatuh tempo dalam ${days} hari`) : '';
+    return `<li>${esc(x.name)} <b class="money">${rp(x.value)}</b><br><small>${esc(x.date)} ${due}${x.orig!==''?' Awal: '+rp(x.orig):''}${x.history.map(y=>`<br>${esc(y.date)}: ${k==='receivables'?'dibayar':'menjadi'} ${rp(y.value)}`).join('')}</small><br>
+    ${k==='bills'?`<button class="ghost" data-pay="${esc(x.id)}">Tandai lunas</button> `:''}<button class="ghost" data-item="${k}" data-id="${esc(x.id)}" aria-label="Ubah ${esc(x.name)}">Ubah</button> <button class="ghost" data-del="${k}" data-id="${esc(x.id)}" aria-label="Arsipkan ${esc(x.name)}">Arsipkan</button></li>`; }).join('') || '<li>Belum ada data.</li>';
+  const total=k=>(data.items[k]||[]).reduce((s,x)=>s+x.value,0);
+  $('#net').textContent='Kekayaan bersih (saldo + aset + investasi + piutang - kewajiban): '+rp(data.accounts.reduce((s,a)=>s+a.balance,0)+total('assets')+total('investments')+total('receivables')-total('liabilities'));
+}
+document.addEventListener('click', e=>{
+  const b=e.target.closest('button'); if(!b) return;
+  const after = msg => async()=>{ await load(); return msg; };
+  if(b.dataset.go==='more' && b.closest('.quick')) $('[data-view=more] .tabs button').click();
+  if(b.dataset.acc){ const a=data.accounts.find(x=>x.account_id===b.dataset.acc), f=$('#af'); clearEdit(f);
+    Object.assign(f.dataset,{id:a.account_id,seen:a.balance,action:'accounts.update'});
+    f.account_name.value=a.account_name; f.account_type.value=a.account_type; f.opening_balance.value=fmt(Math.max(0,a.balance));
+    f.opening_balance.parentElement.firstChild.textContent='Saldo yang benar saat ini (Rp)'; $('#acancel').hidden=false; f.account_name.focus(); }
+  if(b.id==='acancel'||b.hasAttribute('data-clear')) clearEdit(b.form);
+  if(b.dataset.item){ const k=b.dataset.item, x=data.items[k].find(i=>i.id===b.dataset.id), f=$('#f-'+k); clearEdit(f);
+    Object.assign(f.dataset,{id:x.id,seen:x.value}); f.elements.name.value=x.name; f.elements.value.value=fmt(x.value);
+    if(f.elements.date) f.elements.date.value=x.date;
+    if(k==='bills') ['account_id','category_id','recurrence'].forEach(n=>f.elements[n].value=x[n]);
+    f.querySelector('[data-clear]').hidden=false; f.elements.name.focus(); }
+  if(b.dataset.del && confirm('Arsipkan data ini?')) run(b, async()=>{ await api(b.dataset.del+'.archive',{id:b.dataset.id}); return after('Diarsipkan.')(); });
+  if(b.dataset.pay && confirm('Catat pembayaran tagihan ini sebagai pengeluaran?')) run(b, async()=>{ await api('bills.pay',{id:b.dataset.pay,seen:data.items.bills.find(x=>x.id===b.dataset.pay).date}); return after('Tagihan dibayar.')(); });
+});
 if(token) run($('#login button'), load);
 </script></body></html>

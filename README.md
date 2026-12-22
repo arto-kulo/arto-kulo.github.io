@@ -10,7 +10,10 @@ Pembaruan: tempel ulang `Code.gs`, jalankan `migrasi2` sekali (instalasi baru: s
 
 Pembaruan v3: tempel ulang `Code.gs`, jalankan `migrasi3` sekali (izinkan akses Drive), Deploy > Manage deployments > New version (URL tetap). Unggah ketiga file `frontend/`.
 
+Pembaruan v4: tempel ulang `Code.gs`, jalankan `migrasi4` sekali, Deploy New version, unggah ulang `frontend/`.
+
 ## Sudah ada
+Format ribuan, ubah rekening, tab per bagian, aset, kewajiban, piutang, tagihan, investasi,
 Anggaran, tujuan dan tabungan, avatar, tema per pengguna,
 Design system v1.0, ganti password, tambah/arsip kategori, ubah transaksi,
 Login, Ingat saya, logout, pembatasan percobaan login, izin di backend, isolasi data per user_id, audit log dasar,
@@ -18,7 +21,7 @@ tambah pengguna, tambah rekening, pemasukan/pengeluaran/transfer, batalkan trans
 
 ## Belum ada
 Kelola role/permission dan pengguna, profil lengkap, reset password, ubah kategori, edit/arsip/penyesuaian saldo,
-filter tanggal/rekening, grafik, Fase 3-6 (aset, kewajiban, piutang, tagihan, investasi, Smart Scan, Help Desk, branding, backup, laporan, PWA).
+filter tanggal/rekening, grafik, Fase 3-6 (Smart Scan, Help Desk, branding, backup, laporan, PWA).
 
 ## Catatan keamanan
 Hash password memakai PBKDF2 1000 iterasi + pepper, jauh di bawah rekomendasi (ratusan ribu iterasi).
