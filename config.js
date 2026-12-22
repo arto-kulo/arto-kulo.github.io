@@ -1,0 +1,1 @@
+const API_URL = 'TEMPEL_URL_WEB_APP_DI_SINI';

@@ -1,0 +1,98 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ArtoKulo</title>
+<style>
+:root{color-scheme:light dark;--p:#123C35;--bg:#F6F7F2;--card:#fff;--tx:#172522;--mu:#64736E;--bd:#DCE5DF;--in:#16845B;--ex:#C23636;--ac:#D6A84F}
+@media(prefers-color-scheme:dark){:root{--bg:#0F1C19;--card:#172925;--tx:#EAF1ED;--mu:#A6B7B0;--bd:#2D453E;--in:#5FD3A6;--ex:#FF8A8A}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,sans-serif}
+main{max-width:60rem;margin:auto;padding:1rem}[hidden]{display:none!important}
+.total{background:var(--p);color:#fff;padding:1.5rem;border-radius:1rem;border-bottom:6px solid var(--ac)}.total strong{display:block;font-size:2.2rem}
+.grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr));margin-top:1rem}
+section,form{background:var(--card);border:1px solid var(--bd);border-radius:.6rem;padding:1rem}
+label{display:block;margin:.5rem 0}input,select,button{font:inherit;width:100%;padding:.55rem;border:1px solid var(--bd);border-radius:.4rem;background:var(--card);color:var(--tx)}
+input[type=checkbox]{width:auto}button{background:#123C35;color:#fff;cursor:pointer}:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+ul{list-style:none;padding:0}li{border-top:1px solid var(--bd);padding:.5rem 0}li button{width:auto;padding:.2rem .6rem}
+.Income b{color:var(--in)}.Expense b{color:var(--ex)}#msg{position:sticky;top:0;background:var(--card);padding:.5rem;border-left:4px solid var(--ac)}#msg:empty{display:none}
+</style></head><body><main>
+<h1>ArtoKulo</h1><p id="msg" role="status"></p>
+<form id="login" data-action="auth.login">
+ <label>Username<input name="username" autocomplete="username" required></label>
+ <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+ <label><input name="remember" type="checkbox"> Ingat saya</label><button>Masuk</button>
+ <p>Lupa password? Hubungi Super Admin.</p>
+</form>
+<div id="app" hidden>
+ <p><span id="hello"></span> <button id="out" style="width:auto">Keluar</button></p>
+ <div class="total">Total saldo<strong id="total"></strong><span id="month"></span></div>
+ <div class="grid">
+  <section><h2>Rekening</h2><ul id="accs"></ul>
+   <form data-action="accounts.create"><label>Nama rekening<input name="account_name" required></label>
+   <label>Jenis<select name="account_type"><option value="Bank">Bank</option><option value="E-Wallet">E-wallet</option><option value="Cash">Tunai</option></select></label>
+   <label>Saldo awal (Rp)<input name="opening_balance" type="number" min="0" step="1" value="0" required></label><button>Tambah rekening</button></form></section>
+  <section><h2>Catat transaksi</h2><form data-action="transactions.create">
+   <label>Jenis<select name="transaction_type" id="type"><option value="Expense">Pengeluaran</option><option value="Income">Pemasukan</option><option value="Transfer">Transfer</option></select></label>
+   <label>Tanggal<input name="transaction_date" type="date" required></label>
+   <label>Nominal (Rp)<input name="amount" type="number" min="1" step="1" required></label>
+   <label>Dari/ke rekening<select name="account_id" class="acc" required></select></label>
+   <label id="dest">Rekening tujuan<select name="destination_account_id" class="acc"></select></label>
+   <label id="cat">Kategori<select name="category_id"></select></label>
+   <label>Keterangan<input name="description" maxlength="200"></label><button>Simpan transaksi</button></form></section>
+  <section><h2>Transaksi terbaru</h2><ul id="trx"></ul></section>
+  <section id="admin" hidden><h2>Tambah pengguna</h2><form data-action="users.create">
+   <label>Nama lengkap<input name="full_name" required></label><label>Username<input name="username" required></label>
+   <label>Password awal<input name="password" type="password" minlength="10" autocomplete="new-password" required></label><button>Tambah pengguna</button></form></section>
+ </div>
+</div></main>
+<script src="config.js"></script>
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#'+c.charCodeAt(0)+';');
+const rp = n => new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(n);
+const TYPE = {Income:'Pemasukan',Expense:'Pengeluaran',Transfer:'Transfer'};
+let data, token = localStorage.getItem('ak') || sessionStorage.getItem('ak');
+async function api(action, payload={}){
+  // text/plain menghindari preflight CORS pada Apps Script
+  const r = await (await fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({action,session_token:token,payload})})).json();
+  if(!r.success){ if(r.error.code==='SESSION_EXPIRED') signOut(); throw new Error(r.error.message); }
+  return r.data;
+}
+function signOut(){ token=null; data=null; localStorage.removeItem('ak'); sessionStorage.removeItem('ak'); $('#app').hidden=true; $('#login').hidden=false; document.querySelectorAll('form').forEach(f=>f.reset()); ['#accs','#trx','#total','#hello','#month'].forEach(s=>$(s).textContent=''); }
+function fields(){
+  const t = $('#type').value, move = t==='Transfer';
+  $('#dest').hidden=!move; $('#cat').hidden=move;
+  $('[name=category_id]').innerHTML = (data?.categories||[]).filter(c=>c.category_type===t).map(c=>`<option value="${esc(c.category_id)}">${esc(c.category_name)}</option>`).join('');
+}
+async function load(){
+  data = await api('app.data');
+  $('#login').hidden=true; $('#app').hidden=false;
+  $('#hello').textContent='Halo, '+data.name;
+  $('#total').textContent=rp(data.accounts.reduce((s,a)=>s+a.balance,0));
+  $('#month').textContent=`Bulan ini: pemasukan ${rp(data.income)}, pengeluaran ${rp(data.expense)}, selisih ${rp(data.income-data.expense)}`;
+  $('#accs').innerHTML = data.accounts.map(a=>`<li>${esc(a.account_name)}: <b>${rp(a.balance)}</b></li>`).join('') || '<li>Belum ada rekening. Tambahkan di bawah.</li>';
+  document.querySelectorAll('.acc').forEach(s=>s.innerHTML=data.accounts.map(a=>`<option value="${esc(a.account_id)}">${esc(a.account_name)}</option>`).join(''));
+  $('#trx').innerHTML = data.transactions.map(t=>`<li class="${esc(t.transaction_type)}">${esc(t.transaction_date)}, ${TYPE[t.transaction_type]} <b>${rp(t.amount)}</b><br>${esc(t.description)} <button data-void="${esc(t.transaction_id)}" aria-label="Batalkan transaksi ${esc(t.transaction_date)} ${rp(t.amount)}">Batalkan</button></li>`).join('') || '<li>Belum ada transaksi.</li>';
+  $('#admin').hidden=!data.perms.includes('users.create');
+  $('[name=transaction_date]').value ||= new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Jakarta'});
+  fields();
+}
+async function run(button, job){
+  button.disabled=true; $('#msg').textContent='Memproses…';
+  try{ const done = await job(); $('#msg').textContent = done||''; }
+  catch(e){ $('#msg').textContent = e instanceof TypeError ? 'Koneksi gagal. Data belum dipastikan tersimpan; muat ulang sebelum mencoba lagi.' : e.message; }
+  button.disabled=false;
+}
+document.addEventListener('submit', e=>{
+  e.preventDefault();
+  const f=e.target, action=f.dataset.action, p=Object.fromEntries(new FormData(f));
+  run(e.submitter || f.querySelector('button'), async()=>{
+    const r = await api(action,p);
+    if(action==='auth.login'){ token=r.token; (p.remember?localStorage:sessionStorage).setItem('ak',token); f.reset(); await load(); return; }
+    f.reset(); await load(); return 'Tersimpan di server.';
+  });
+});
+document.addEventListener('click', e=>{
+  const b=e.target.closest('button'); if(!b) return;
+  if(b.id==='out') run(b, async()=>{ await api('auth.logout'); signOut(); });
+  if(b.dataset.void && confirm('Batalkan transaksi ini?')) run(b, async()=>{ await api('transactions.void',{id:b.dataset.void}); await load(); return 'Transaksi dibatalkan.'; });
+});
+$('#type').onchange=fields;
+if(token) run($('#login button'), load);
+</script></body></html>
