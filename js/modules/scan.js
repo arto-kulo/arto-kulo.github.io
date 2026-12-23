@@ -8,7 +8,8 @@
       $('#hasil').textContent='Membaca struk, mohon tunggu…';
       try{
         const r=await api('smartscan.process',{data:await shrink(file,1600)});
-        compose('Expense'); const f=$('#tf').elements; f.amount.value=r.amount?fmt(r.amount):''; f.transaction_date.value=r.date; f.description.value=r.merchant;
+        compose(r.transfer?'Transfer':'Expense'); const f=$('#tf').elements; f.fee.value=r.fee?fmt(r.fee):''; f.amount.value=r.amount?fmt(r.amount):''; f.transaction_date.value=r.date; f.description.value=r.merchant;
+        if(r.transfer) return 'Sepertinya ini bukti transfer. Pilih rekening tujuan dan periksa biaya admin (biasanya 0 jika sesama bank).';
         return r.duplicate?'Sepertinya struk ini sudah pernah dicatat. Periksa sebelum menyimpan.':'Struk terbaca. Periksa nominal dan kategori, lalu simpan.';
       } finally{ $('#hasil').textContent=''; }
     }); };

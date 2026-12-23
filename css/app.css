@@ -105,3 +105,13 @@ nav .scan{margin-top:-16px;border-radius:999px;background:#7C8A86;color:#fff}nav
 .switch{display:flex;justify-content:space-between;align-items:center;min-height:52px;border-bottom:1px solid var(--color-border)}
 .switch input{appearance:none;-webkit-appearance:none;width:52px;height:30px;min-height:30px;padding:0;border:0;border-radius:99px;background:#9AA8A4;position:relative;cursor:pointer}
 .switch input::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:99px;background:#fff;transition:left .15s}.switch input:checked{background:var(--color-primary-active)}.switch input:checked::after{left:25px}
+dialog.typing:not(#tour){top:8px;bottom:auto;margin-top:0;max-height:62dvh}html:has(dialog[open]:not(#tour)){overflow:hidden}
+#crop canvas{width:100%;border-radius:50%;touch-action:none;cursor:grab}
+.icons{display:grid;grid-template-columns:repeat(auto-fill,minmax(48px,1fr));gap:6px;max-height:45vh;overflow:auto;margin-top:8px}.icons button{width:100%;padding:0;font-size:22px}
+.iconfield output{display:block;font-size:28px;margin:4px 0}img.ic{width:28px;height:28px;object-fit:contain;vertical-align:middle;border-radius:6px}
+.chips button{width:auto;border-radius:99px;background:var(--color-surface);color:var(--color-text-main)}.chips [aria-pressed=true]{background:var(--color-primary);color:#fff}
+.totalrow{display:flex;align-items:center;gap:8px}.hero .totalrow #eye{margin:0}.hero #ov{margin:8px 0 0}
+#logo{display:flex;align-items:center;gap:8px;width:auto;border:0;padding:0;background:none}#logo img{display:block}
+#about{text-align:center}#about img{display:block;margin:8px auto}
+#help,#helpx{transition:opacity .5s,filter .5s,transform .5s,visibility .5s}.gone{opacity:0;filter:blur(8px);transform:scale(.6);visibility:hidden}
+#helpx{position:fixed;right:10px;bottom:calc(132px + env(safe-area-inset-bottom,0px));width:28px;min-height:28px;padding:0;border-radius:99px;z-index:3;background:var(--color-surface);color:var(--color-text-main)}body:not(.in) #helpx{bottom:68px}

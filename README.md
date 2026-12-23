@@ -1,12 +1,19 @@
-# Pembaruan ArtoKulo v17 (syarat: v16 sudah terpasang)
+# Pembaruan ArtoKulo v18 (syarat: minimal v16 sudah terpasang)
 
-Backend tidak berubah, tidak perlu Deploy.
+## A. Apps Script
+1. Ganti `Code.gs`, `Fitur.gs`, `Final.gs`.
+2. Deploy > Manage deployments > pensil > Versi baru > Deploy. Tanpa migrasi.
 
-1. Di GitHub, ganti: `index.html`, `ui.js`, `service-worker.js`, `css/app.css`
-   dan tambahkan file baru `js/ux.js` (struktur folder tetap).
-2. Commit, tunggu 1-2 menit, lalu di iPhone tutup aplikasi dan buka dua kali.
+## B. GitHub
+Unggah isi folder `frontend/` (struktur folder tetap), lalu Commit:
+`index.html`, `ui.js`, `service-worker.js`, `css/app.css`, `js/ux.js`, `js/extra18.js` (baru),
+`js/list.js`, `js/overview.js`, `js/modules/scan.js`.
 
-## Uji di iPhone
-- Isi setiap form (Rekening, Kategori, Anggaran, Tujuan, Tabungan, Aset dll.), tekan Simpan sekali saat keyboard masih terbuka.
-- Geser di dalam pop-up: latar tidak boleh ikut bergerak.
-- Lainnya > Gestur: matikan salah satu, lalu coba geser.
+Di ponsel: tutup aplikasi, lalu buka dua kali.
+
+## C. Uji
+- Tambah rekening di Android dan iPhone: tekan Simpan sekali saat keyboard terbuka.
+- Data diri > Ubah > pilih foto: geser, perbesar, Pakai foto, lalu Simpan.
+- Kategori: filter jenis, Pilih ikon, cari nama atau tempel U+F840.
+- Transfer dengan biaya admin: muncul dua baris (Transfer dan Biaya admin bank).
+- Tutup tombol Help Desk, lalu buka lewat menu akun.

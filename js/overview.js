@@ -8,6 +8,7 @@
 <div class="ov-tabs" role="group" aria-label="Jenis arus kas">${[['Income','arrow-down-circle','Masuk'],['Expense','arrow-up-circle','Keluar'],['Transfer','arrow-left-right','Transfer']].map(([v,i,l])=>`<button type="button" data-ov="${v}">${icon(i)}<span>${l}</span></button>`).join('')}</div>
 <div id="donut"></div><ul id="ov-list"></ul><button type="button" id="ov-detail" class="ghost">Lihat detail arus kas</button></dialog>`);
   const label=t=> t.transaction_type==='Transfer' ? 'Ke '+(data.accounts.find(a=>a.account_id===t.destination_account_id)?.account_name||'rekening lain') : data.categories.find(c=>c.category_id===t.category_id)?.category_name||'Lainnya';
+  const iconFor=name=>iconOf(data.categories.find(c=>c.category_name===name)?.icon || data.accounts.find(a=>'Ke '+a.account_name===name)?.icon, icon(ICON[name]||(type==='Transfer'?'bank':'three-dots')));
   function draw(){
     const hide=$('#app').classList.contains('masked'), money=v=>hide?'Rp ******':rp(v), sum={};
     rows.forEach(t=>sum[label(t)]=(sum[label(t)]||0)+t.amount);
@@ -16,10 +17,10 @@
     const total=parts.reduce((s,x)=>s+x[1],0); let at=0, arcs='', dots='';
     parts.forEach(([name,v],i)=>{ const pct=v/total*100, mid=(at+pct/2)/100*2*Math.PI;
       arcs+=`<circle r="40" cx="50" cy="50" pathLength="100" stroke="${COLOR[i]}" stroke-dasharray="${Math.max(pct-.8,.5)} ${100-Math.max(pct-.8,.5)}" stroke-dashoffset="${-at}"/>`;
-      if(pct>=7) dots+=`<span class="dot" style="left:${50+40*Math.sin(mid)}%;top:${50-40*Math.cos(mid)}%;color:${COLOR[i]}">${icon(ICON[name]||(type==='Transfer'?'bank':'three-dots'))}</span>`;
+      if(pct>=7) dots+=`<span class="dot" style="left:${50+40*Math.sin(mid)}%;top:${50-40*Math.cos(mid)}%;color:${COLOR[i]}">${iconFor(name)}</span>`;
       at+=pct; });
     $('#donut').innerHTML=`<svg viewBox="0 0 100 100" aria-hidden="true">${arcs||'<circle r="40" cx="50" cy="50" stroke="var(--color-border)"/>'}</svg>${dots}<div class="mid"><small>Total ${TYPE[type].toLowerCase()}</small><strong>${money(total)}</strong><button type="button" id="ov-eye" class="ghost" aria-label="${hide?'Tampilkan':'Sembunyikan'} nominal">${icon(hide?'eye-slash':'eye')}</button></div>`;
-    $('#ov-list').innerHTML=parts.map(([name,v],i)=>`<li><button type="button" class="row" data-part="${esc(name)}"><span><i class="bi bi-circle-fill" style="color:${COLOR[i]}" aria-hidden="true"></i> ${esc(name)} (${Math.round(v/total*100)}%)</span><b>${money(v)}</b></button></li>`).join('')||'<li>Belum ada transaksi pada bulan ini.</li>';
+    $('#ov-list').innerHTML=parts.map(([name,v],i)=>`<li><button type="button" class="row" data-part="${esc(name)}"><span><i class="bi bi-circle-fill" style="color:${COLOR[i]}" aria-hidden="true"></i> ${iconFor(name)} ${esc(name)} (${Math.round(v/total*100)}%)</span><b>${money(v)}</b></button></li>`).join('')||'<li>Belum ada transaksi pada bulan ini.</li>';
     document.querySelectorAll('[data-ov]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.ov===type));
   }
   async function load_(){

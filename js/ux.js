@@ -3,17 +3,12 @@
   // Pengaturan gestur (tersimpan per perangkat)
   window.gest=()=>{ try{ return {main:true,sub:true,subsub:true,...JSON.parse(localStorage.getItem('ak-gest'))}; }catch{ return {main:true,sub:true,subsub:true}; } };
   $('#gesture').insertAdjacentHTML('beforeend','<p>Geser layar ke kiri atau kanan untuk berpindah. Pilih di bagian mana gestur aktif.</p>'+[['main','Menu utama'],['sub','Sub menu'],['subsub','Sub-sub menu']].map(([k,l])=>`<label class="switch"><span>${l}</span><input type="checkbox" role="switch" data-g="${k}"${gest()[k]?' checked':''}></label>`).join(''));
-  $('#gesture').addEventListener('change',e=>{ const k=e.target.dataset.g; if(!k) return; localStorage.setItem('ak-gest',JSON.stringify({...gest(),[k]:e.target.checked})); });
-  // Kunci latar selama pop-up terbuka
-  let y=null;
-  new MutationObserver(()=>{
-    const open=!!document.querySelector('dialog[open]:not(#tour)'), s=document.body.style;
-    if(open && y===null){ y=scrollY; Object.assign(s,{position:'fixed',top:-y+'px',left:'0',right:'0'}); }
-    else if(!open && y!==null){ Object.assign(s,{position:'',top:'',left:'',right:''}); scrollTo(0,y); y=null; }
-  }).observe(document.body,{subtree:true,attributes:true,attributeFilter:['open']});
-  // Pop-up mengikuti area yang terlihat saat keyboard muncul (iPhone)
-  const vv=window.visualViewport;
-  if(vv){ const fit=()=>{ const s=document.documentElement.style; s.setProperty('--vvt',vv.offsetTop+'px'); s.setProperty('--vvh',vv.height+'px'); }; vv.addEventListener('resize',fit); vv.addEventListener('scroll',fit); fit(); }
+  $('#gesture').addEventListener('change',e=>{ const k=e.target.dataset.g; if(!k) return; const g={...gest(),[k]:e.target.checked}; localStorage.setItem('ak-gest',JSON.stringify(g));
+    api('settings.gest',g).then(()=>{ data.gest=JSON.stringify(g); }).catch(()=>$('#msg').textContent='Pengaturan gestur belum tersimpan. Periksa koneksi lalu coba lagi.'); });
+  window.syncGest=()=>document.querySelectorAll('[data-g]').forEach(i=>i.checked=gest()[i.dataset.g]);
+  // Latar tidak ikut bergeser saat pop-up terbuka
+  document.addEventListener('touchmove',e=>{ if(!document.querySelector('dialog[open]:not(#tour)') || e.target.closest('canvas,input[type=range]')) return;
+    let n=e.target.closest('.icons')||e.target.closest('dialog'); if(!n || n.scrollHeight<=n.clientHeight) e.preventDefault(); },{passive:false});
   // Tombol form tidak mengambil fokus, agar keyboard tidak menutup dan menggeser tombol sebelum klik diterima
   document.addEventListener('mousedown',e=>{ if(e.target.closest('form button, dialog button')) e.preventDefault(); });
   // Tombol Simpan mengikuti status terkunci
