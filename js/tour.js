@@ -17,6 +17,6 @@
   addEventListener('resize',()=>d.open&&place());
   const check=()=>{ if(document.body.classList.contains('in') && data && !localStorage.getItem(key()) && !d.open) setTimeout(()=>{ if(data && !d.open) startTour(); },600); };
   new MutationObserver(check).observe(document.body,{attributes:true,attributeFilter:['class']}); check();
-  $('#akun')?.insertAdjacentHTML('beforeend','<button type="button" class="am-item" id="retour"><i class="bi bi-signpost-split" aria-hidden="true"></i> Lihat tur aplikasi</button>');
+  $('#akun #out')?.insertAdjacentHTML('beforebegin','<button type="button" class="am-item" id="retour"><i class="bi bi-signpost-split" aria-hidden="true"></i> Lihat tur aplikasi</button>');
   $('#retour')?.addEventListener('click',()=>{ $('#akun').hidePopover(); startTour(); });
 })();

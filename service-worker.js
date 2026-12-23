@@ -1,4 +1,4 @@
-const CACHE='artokulo-v15', SHELL=['./','index.html','config.js','ui.js','js/api.js','js/storage.js','manifest.webmanifest','css/variables.css','css/app.css','js/list.js','js/pwa.js','js/final.js','js/overview.js','js/tour.js','js/modules/akses.js','js/modules/scan.js','js/modules/extra.js','icons/192.png','icons/512.png'];
+const CACHE='artokulo-v16', SHELL=['./','index.html','config.js','ui.js','js/api.js','js/storage.js','manifest.webmanifest','css/variables.css','css/app.css','js/list.js','js/pwa.js','js/final.js','js/overview.js','js/tour.js','js/modules/akses.js','js/modules/scan.js','js/modules/extra.js','icons/192.png','icons/512.png'];
 const CDN=['cdn.jsdelivr.net','fonts.googleapis.com','fonts.gstatic.com'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL)).then(()=>skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==CACHE).map(x=>caches.delete(x))))));
