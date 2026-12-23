@@ -14,6 +14,8 @@ Pembaruan v4: tempel ulang `Code.gs`, jalankan `migrasi4` sekali, Deploy New ver
 
 Pembaruan v5: tempel ulang `Code.gs`, Deploy New version (tanpa migrasi), unggah semua isi `frontend/` termasuk `ui.js`.
 
+Pembaruan v6: di Apps Script buat file `Config.gs`, `Database.gs`, `Cache.gs`, `Response.gs`, `Router.gs`, ganti isi `Code.gs`, lalu Deploy New version. Unggah seluruh `frontend/` (termasuk folder `js`). Lihat `PERFORMA.md`.
+
 ## Sudah ada
 Hub menu, geser antar menu, notifikasi, menu profil,
 Format ribuan, ubah rekening, tab per bagian, aset, kewajiban, piutang, tagihan, investasi,
