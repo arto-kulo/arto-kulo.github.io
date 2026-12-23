@@ -45,6 +45,8 @@ function server(ul, type, draw){
   s.load=async()=>{
     if(!data) return;
     const mine=++seq;
+    // Halaman pertama tanpa filter sudah ada di data awal: tidak perlu request
+    if(!s.q&&!s.from&&!s.to&&!type()&&s.page===1&&s.size===25&&data.txTotal!==undefined){ s.pages=Math.max(1,Math.ceil(data.txTotal/25)); draw(data.transactions.slice(0,25)); s.info(); return; }
     try{
       const r=await api('transactions.list',{page:s.page,size:s.size,q:s.q,from:s.from,to:s.to,type:type()});
       if(mine!==seq) return; s.page=r.page; s.pages=r.pages; draw(r.rows); s.info();
@@ -55,7 +57,13 @@ function server(ul, type, draw){
 const homeList=server('#rlist', ()=>'', rows=>{ let day=''; $('#rlist').innerHTML=rows.map(t=>(t.transaction_date!==day?`<li><h3>${esc(day=t.transaction_date)}</h3></li>`:'')+row(t,true)).join('')||'<li>Belum ada transaksi.</li>'; });
 const trxList=server('#trx', ()=>tab, rows=>{ shown=rows; list(); if(!rows.length) $('#trx').innerHTML='<li>Tidak ada transaksi.</li>'; });
 const savList=server('#savs', ()=>'Savings', rows=>$('#savs').innerHTML=rows.map(t=>row(t)).join('')||'<li>Belum ada tabungan.</li>');
-window.refreshPage=()=>{ homeList.load(); trxList.load(); savList.load(); };
+// Hanya daftar pada menu yang sedang dibuka yang dimuat
+const LISTS={home:homeList,trx:trxList,budget:savList}, dirty=new Set();
+const flush=v=>{ if(data && dirty.delete(v)) LISTS[v].load(); };
+window.refreshPage=()=>{ Object.keys(LISTS).forEach(k=>dirty.add(k)); flush(view); };
+const baseShow=onShow; window.onShow=v=>{ baseShow(v); flush(v); };
+// Jalankan fn setiap kali sebuah sub-menu benar-benar dibuka
+window.onOpen=(el,fn)=>{ new MutationObserver(m=>{ if(!el.hidden && m[0].oldValue!==null) fn(); }).observe(el,{attributeFilter:['hidden'],attributeOldValue:true}); if(!el.hidden) fn(); };
 document.addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return;
   if(b.dataset.tab!==undefined){ trxList.page=1; trxList.load(); }
   if(b.dataset.see){ ['q','from','to','page','size'].forEach(k=>trxList[k]=homeList[k]); trxList.sync(); trxList.load(); }

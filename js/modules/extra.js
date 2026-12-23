@@ -24,5 +24,7 @@ $('#chart').onclick=e=>run(e.target, async()=>{
   const max=Math.max(1,...Object.values(m).flatMap(Object.values));
   $('#rout').innerHTML=Object.keys(m).sort().map(k=>`<h3>${k}</h3>`+Object.entries(m[k]).map(([t,v])=>`<div>${TYPE[t]} ${rp(v)}<div class="graf ${t}" style="width:${v/max*100}%"></div></div>`).join('')).join('')||'<p>Belum ada data.</p>';
 });
+onOpen($('#system'),()=>{
 window.systemTools?.();
 if(data.perms.includes('helpdesk.edit')) api('helpdesk.get').then(h=>{ const f=$('#system form'); ['admin','wa','info'].forEach(k=>f.elements[k].value=h[k]||''); }).catch(()=>{});
+});

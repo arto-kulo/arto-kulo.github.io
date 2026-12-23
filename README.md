@@ -1,17 +1,11 @@
-# Pembaruan ArtoKulo v14 (syarat: v13 sudah terpasang)
+# Pembaruan ArtoKulo v15 (syarat: v14 sudah terpasang)
 
-## A. Apps Script (kerjakan dulu)
-1. Ganti isi `Router.gs` dan `Akses.gs` dengan file di folder `backend/`.
-2. Deploy > Manage deployments > ikon pensil > Version: New version > Deploy.
-   Tidak perlu menjalankan fungsi migrasi.
+1. Apps Script: ganti `Database.gs`, `Router.gs`, `Code.gs`, `Akses.gs`, `Final.gs`.
+2. Deploy > Manage deployments > pensil > New version. Tanpa migrasi.
+3. GitHub: unggah isi folder `frontend/` dari zip ini (struktur folder tetap):
+   `index.html`, `service-worker.js`, `js/list.js`, `js/final.js`, `js/modules/akses.js`, `js/modules/extra.js`.
+4. Muat ulang situs dua kali.
 
-## B. GitHub (arto-kulo.github.io)
-Unggah isi folder `frontend/` (struktur folder tetap), lalu Commit:
-`index.html`, `ui.js`, `service-worker.js`, `css/app.css`, `js/api.js`, `js/final.js`, `js/modules/akses.js`, `js/tour.js` (baru).
-
-## C. Cek (muat ulang dua kali)
-- Login: tombol Masuk berputar, isian tidak hilang, tombol WhatsApp ada di kanan bawah.
-- Tur muncul saat pertama masuk; bisa Lewati. Ulangi lewat menu akun.
-- Lainnya > Hak akses: kartu Pengguna, Role & izin, Audit log; tombol + untuk tambah role.
-
-Catatan: nomor WhatsApp dan gambar Help Desk kini bisa dilihat tanpa login.
+Cek: Data diri dan Ganti password terbuka terpisah; tombol Simpan aktif setelah Ubah.
+Ukur kecepatan: Apps Script > Executions (lama di server) dan DevTools > Network (lama total).
+Catatan: perubahan role/izin yang diketik langsung di Spreadsheet baru berlaku setelah sekitar 2 menit.

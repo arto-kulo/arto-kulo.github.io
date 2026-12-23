@@ -40,5 +40,5 @@
     if(x==='del'){ const d=$('#ask'); d.querySelector('p').textContent=`Hapus ${kind==='user'?'pengguna '+u.name:'role '+role.name}?`; d.showModal();
       $('#yes').onclick=()=>{ d.close(); act(b,()=>api(kind==='user'?'users.delete':'roles.delete',{id}),'Berhasil dihapus.'); }; }
   });
-  draw().catch(e=>$('#msg').textContent=e.message);
+  onOpen(sec,()=>draw().catch(e=>$('#msg').textContent=e.message));
 })();

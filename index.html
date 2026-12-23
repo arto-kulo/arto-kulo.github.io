@@ -25,7 +25,7 @@
 <meta name="twitter:description" content="Catat pemasukan, pengeluaran, anggaran, tagihan, dan tujuan keuangan pribadi dalam satu aplikasi.">
 <meta name="twitter:image" content="https://arto-kulo.github.io/icons/512.png">
 <!-- META:END -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://script.google.com"><link rel="preconnect" href="https://script.googleusercontent.com">
 
 
 
@@ -90,9 +90,9 @@
    <label>Nama lengkap<input name="full_name" required></label><label>Username<input name="username" autocomplete="username" required></label>
    <label>Password awal<input name="password" type="password" minlength="10" autocomplete="new-password" required></label><button>Tambah pengguna</button></form></section>
 </div></div></main>
-<button id="help" aria-label="Help Desk"><i class="bi bi-whatsapp" aria-hidden="true"></i></button><dialog id="hd" aria-label="Help Desk"><button type="button" class="ghost x" aria-label="Tutup"><i class="bi bi-x-lg" aria-hidden="true"></i></button><h2>Help Desk</h2><div></div></dialog><dialog id="about" aria-label="Tentang"><button type="button" class="ghost x" aria-label="Tutup"><i class="bi bi-x-lg" aria-hidden="true"></i></button><img src="icons/192.png" alt="Logo ArtoKulo" width="96"><h2>ArtoKulo</h2><p>Pencatatan keuangan pribadi.</p></dialog><dialog id="profile" aria-label="Profil"><button type="button" class="ghost x" aria-label="Tutup"><i class="bi bi-x-lg" aria-hidden="true"></i></button><h2>Profil</h2><img id="ava" class="ava" alt="Foto profil" hidden><label>Foto profil<input type="file" id="photo" accept="image/*"></label><p>Username: <b id="uname"></b></p>
+<button id="help" aria-label="Help Desk"><i class="bi bi-whatsapp" aria-hidden="true"></i></button><dialog id="hd" aria-label="Help Desk"><button type="button" class="ghost x" aria-label="Tutup"><i class="bi bi-x-lg" aria-hidden="true"></i></button><h2>Help Desk</h2><div></div></dialog><dialog id="about" aria-label="Tentang"><button type="button" class="ghost x" aria-label="Tutup"><i class="bi bi-x-lg" aria-hidden="true"></i></button><img src="icons/192.png" alt="Logo ArtoKulo" width="96"><h2>ArtoKulo</h2><p>Pencatatan keuangan pribadi.</p></dialog><dialog id="pwdlg" aria-label="Ganti password"><button type="button" class="ghost x" aria-label="Tutup"><i class="bi bi-x-lg" aria-hidden="true"></i></button><h2>Ganti password</h2><button type="button" id="pwedit" class="ghost"><i class="bi bi-pencil" aria-hidden="true"></i> Ubah password</button><form data-action="auth.changePassword"><input type="text" id="pwuser" autocomplete="username" hidden><fieldset disabled><label>Password lama<input type="password" name="old_password" autocomplete="current-password" required></label><label>Password baru (min. 10)<input type="password" name="new_password" autocomplete="new-password" required></label><label>Ulangi password baru<input type="password" name="confirm_password" autocomplete="new-password" required></label><button><i class="bi bi-check-lg" aria-hidden="true"></i> Simpan</button></fieldset></form></dialog><dialog id="profile" aria-label="Profil"><button type="button" class="ghost x" aria-label="Tutup"><i class="bi bi-x-lg" aria-hidden="true"></i></button><h2>Profil</h2><img id="ava" class="ava" alt="Foto profil" hidden><label>Foto profil<input type="file" id="photo" accept="image/*"></label><p>Username: <b id="uname"></b></p>
 <button type="button" id="edit" class="ghost"><i class="bi bi-pencil" aria-hidden="true"></i> Ubah</button><form id="pf" data-action="profile.update"><fieldset disabled><label>Nama lengkap<input name="full_name" required></label><label>Email<input name="email" type="email"></label><label>No. HP<input name="phone" inputmode="tel"></label><button><i class="bi bi-check-lg" aria-hidden="true"></i> Simpan</button></fieldset></form>
-<details><summary>Ganti password</summary><form data-action="auth.changePassword"><input type="text" id="pwuser" autocomplete="username" hidden><label>Password lama<input type="password" name="old_password" autocomplete="current-password" required></label><label>Password baru (min. 10)<input type="password" name="new_password" autocomplete="new-password" required></label><label>Ulangi password baru<input type="password" name="confirm_password" autocomplete="new-password" required></label><button>Ganti password</button></form></details><label>Tema<select id="theme"><option value="">Ikuti sistem</option><option value="light">Terang</option><option value="dark">Gelap</option></select></label><button id="out" class="ghost"><i class="bi bi-box-arrow-right" aria-hidden="true"></i> Keluar</button></dialog>
+<label>Tema<select id="theme"><option value="">Ikuti sistem</option><option value="light">Terang</option><option value="dark">Gelap</option></select></label><button id="out" class="ghost"><i class="bi bi-box-arrow-right" aria-hidden="true"></i> Keluar</button></dialog>
 <dialog id="notif" aria-label="Notifikasi"><button type="button" class="ghost x" aria-label="Tutup"><i class="bi bi-x-lg" aria-hidden="true"></i></button><h2>Notifikasi</h2><ul id="nlist"></ul></dialog>
 <dialog id="menu" aria-label="Pilih menu"><button type="button" class="ghost x" aria-label="Tutup"><i class="bi bi-x-lg" aria-hidden="true"></i></button><div></div></dialog>
 <dialog id="toast" aria-label="Pesan"><button type="button" class="ghost x" aria-label="Tutup"><i class="bi bi-x-lg" aria-hidden="true"></i></button><i class="bi bi-info-circle" aria-hidden="true"></i><p id="msg" role="status"></p></dialog>
@@ -111,9 +111,9 @@ function fields(){
   $('#dest').hidden=!move; $('#cat').hidden=move;
   $('[name=category_id]').innerHTML = (data?.categories||[]).filter(c=>c.category_type===t).map(c=>`<option value="${esc(c.category_id)}">${esc(c.category_name)}</option>`).join('');
 }
-async function load(){
+async function load(pre){
   if(!data){ const snap=store.load(); if(snap){ data=snap; render(); $('#load').hidden=true; } }
-  data = await api('app.bootstrap'); store.save(data); render(); window.refreshPage?.();
+  data = pre || await api('app.bootstrap'); store.save(data); render(); window.refreshPage?.();
 }
 function render(){
   const picked=[...document.querySelectorAll('#app select')].map(s=>[s,s.value]);
@@ -206,8 +206,8 @@ document.addEventListener('submit', e=>{
     if(f.dataset.id){ p.id=f.dataset.id; p.seen=f.dataset.seen; }
     const r = await api(action,p);
     if(f.id==='tf') store.clearDraft();
-    if(action==='auth.login'){ token=r.token; (p.remember?localStorage:sessionStorage).setItem('ak',token); $('#load').hidden=false; try{ await load(); f.reset(); } finally{ $('#load').hidden=true; } return; }
-    clearEdit(f); f.closest('dialog.sheet')?.close(); if(f.id==='pf') f.querySelector('fieldset').disabled=true; await load(); if(f.id==='tf'){ compose('Expense'); show('trx'); } return 'Tersimpan di server.';
+    if(action==='auth.login'){ token=r.token; (p.remember?localStorage:sessionStorage).setItem('ak',token); $('#load').hidden=false; try{ await load(r.boot); f.reset(); } finally{ $('#load').hidden=true; } return; }
+    clearEdit(f); f.closest('dialog.sheet')?.close(); if(f.id==='pf'||f.dataset.action==='auth.changePassword') f.querySelector('fieldset').disabled=true; await load(); if(f.id==='tf'){ compose('Expense'); show('trx'); } return 'Tersimpan di server.';
   });
 });
 document.addEventListener('click', e=>{

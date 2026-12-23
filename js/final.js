@@ -12,8 +12,12 @@
   menu.addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return;
     if(b.dataset.themeSet!==undefined){ $('#theme').value=b.dataset.themeSet; $('#theme').onchange({target:$('#theme')}); mark(); return; }
     menu.hidePopover();
-    if(b.dataset.am){ $('#profile details').open=b.dataset.am==='password'; $('#profile').showModal(); }
+    if(b.dataset.am){ $(b.dataset.am==='password'?'#pwdlg':'#profile').showModal(); }
   });
+  // Data diri dan password: terkunci sampai tombol Ubah ditekan
+  $('#pwedit').onclick=()=>{ $('#pwdlg fieldset').disabled=false; $('#pwdlg input[type=password]').focus(); };
+  $('#pwdlg').addEventListener('close',()=>{ const f=$('#pwdlg form'); f.reset(); f.querySelector('fieldset').disabled=true; });
+  $('#profile').addEventListener('close',()=>{ $('#pf').reset(); $('#pf fieldset').disabled=true; if(data) for(const k of ['full_name','email','phone']) $('#pf').elements[k].value=data.profile[k]||''; });
   // Ubah kategori dan beli/jual investasi
   const cf=$('[data-action="categories.create"]'); cf.dataset.create='categories.create';
   const addBtn=(ul,sel,attr,label,key)=>new MutationObserver(()=>ul.querySelectorAll(sel).forEach(b=>{ if(!b.parentElement.querySelector(`[${attr}]`)) b.insertAdjacentHTML('beforebegin',`<button type="button" class="ghost" ${attr}="${esc(b.dataset[key])}">${label}</button> `); })).observe(ul,{childList:true,subtree:true});
