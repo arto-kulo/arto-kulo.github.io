@@ -1,4 +1,4 @@
-const READS = ['app.bootstrap','avatar.get'], inflight = new Map(), secretKeys = new Map();
+const READS = ['app.bootstrap','avatar.get','transactions.list','reports.export','helpdesk.get'], inflight = new Map(), secretKeys = new Map();
 // Kunci idempotensi bertahan sampai server menjawab, sehingga kirim ulang tidak ganda
 function idemKey(sig, secret){
   let all={}; try{ all=JSON.parse(localStorage.getItem('ak-idem'))||{}; }catch{}
@@ -17,7 +17,7 @@ async function send(action,payload,sig){
   const read = READS.includes(action), idem = read || action.startsWith('auth.') ? null : idemKey(sig, /password/.test(sig));
   const body = JSON.stringify({action,session_token:token,payload: idem?{...payload,idempotency_key:idem.key}:payload});
   for(let n=0;;n++){
-    const abort = new AbortController(), timer = setTimeout(()=>abort.abort(),20000);
+    const abort = new AbortController(), timer = setTimeout(()=>abort.abort(),action==='smartscan.process'?60000:20000);
     let r;
     try{
       // text/plain menghindari preflight CORS
