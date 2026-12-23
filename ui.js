@@ -1,6 +1,6 @@
 const ic = n => `<i class="bi bi-${n}" aria-hidden="true"></i>`;
 const MENU = {budget:[['Perencanaan',[['Anggaran','pie-chart'],['Tujuan keuangan','bullseye'],['Tambah tabungan','piggy-bank']]]],
-  more:[['Keuangan',[['Rekening','wallet2'],['Kategori','tags']]],['Harta & utang',[['Aset','house-door'],['Investasi','graph-up'],['Piutang','person-up'],['Kewajiban','credit-card']]],['Rutin',[['Tagihan','receipt']]],['Data',[['Laporan','file-earmark-bar-graph']]],['Administrasi',[['Tambah pengguna','person-plus'],['Sistem','gear']]]]};
+  more:[['Keuangan',[['Rekening','wallet2'],['Kategori','tags']]],['Harta & utang',[['Aset','house-door'],['Investasi','graph-up'],['Piutang','person-up'],['Kewajiban','credit-card']]],['Rutin',[['Tagihan','receipt']]],['Data',[['Laporan','file-earmark-bar-graph']]],['Administrasi',[['Tambah pengguna','person-plus'],['Sistem','gear'],['Hak akses','shield-lock']]]]};
 let view='home';
 const secs = v => [...document.querySelectorAll(`[data-view=${v}]>section`)];
 const allowed = s => { const p = s.id==='admin'?'users.create':s.dataset.perm; return !p || data?.perms.includes(p); };
@@ -38,6 +38,7 @@ function ui(){
   $('#count').textContent=notes.length||''; $('#bell').setAttribute('aria-label',`Notifikasi, ${notes.length}`);
 }
 function uiOut(){
+  if($('#akun')?.matches(':popover-open')) $('#akun').hidePopover();
   $('#pf fieldset').disabled=true; $('#savs')?.replaceChildren();
   document.body.classList.remove('in'); document.querySelectorAll('dialog[open]').forEach(d=>d.close());
   $('#me').innerHTML=ic('person-circle'); $('#count').textContent=''; $('#nlist').textContent=''; $('#uname').textContent=''; $('#login').hidden=false;
@@ -56,8 +57,8 @@ document.addEventListener('click', e=>{
   if(b.classList.contains('x')) b.closest('dialog').close();
   if(b.id==='eye') b.firstElementChild.className='bi bi-eye'+($('#app').classList.contains('masked')?'-slash':'');
   if(b.id==='help'){ $('#hd').showModal(); const box=$('#hd div'); box.textContent='Memuat…';
-    api('helpdesk.get').then(h=>box.innerHTML=h.wa?`<p>${esc(h.admin)}<br>${esc(h.info)}</p><a href="https://wa.me/${esc(h.wa)}" target="_blank" rel="noopener">Hubungi lewat WhatsApp</a>`:'Kontak belum diatur.').catch(e=>box.textContent=e.message); }
-  if(b.id==='me') $('#profile').showModal();
+    api('helpdesk.get').then(h=>box.innerHTML=h.wa?`<p>${esc(h.admin)}<br>${esc(h.info)}</p><a href="https://wa.me/${esc(h.wa)}" target="_blank" rel="noopener">Hubungi lewat WhatsApp</a>`:'Kontak belum diatur. Super Admin bisa mengisinya di Lainnya > Sistem.').catch(e=>box.textContent=e.message); }
+  if(b.id==='logo') $('#about').showModal();
   if(b.id==='bell') $('#notif').showModal();
   if(b.id==='kebab'){ $('#menu>div').innerHTML=cards(view); $('#menu').showModal(); }
   if(b.dataset.open){ $('#menu').close(); open_(b.dataset.v, secs(b.dataset.v).find(s=>s.dataset.title===b.dataset.open)); }
@@ -74,7 +75,7 @@ new MutationObserver(()=>{ const t=$('#toast'); if(!$('#msg').textContent) retur
 document.addEventListener('input', e=>{ const i=e.target; if(i.name==='username'){ const p=i.selectionStart; i.value=i.value.toLowerCase(); i.setSelectionRange(p,p); } });
 // Geser satu jari: pindah submenu atau menu. Cubit dua jari tetap untuk zoom.
 let start=null;
-addEventListener('touchstart',e=>{ const t=e.touches[0]; start = e.touches.length===1 && data && !e.target.closest('input,select,textarea,dialog') && t.clientX>24 && t.clientX<innerWidth-24 ? [t.clientX,t.clientY] : null; },{passive:true});
+addEventListener('touchstart',e=>{ const t=e.touches[0]; start = e.touches.length===1 && data && !e.target.closest('input,select,textarea,dialog,#akun') && t.clientX>24 && t.clientX<innerWidth-24 ? [t.clientX,t.clientY] : null; },{passive:true});
 addEventListener('touchmove',e=>{ if(e.touches.length>1) start=null; },{passive:true});
 addEventListener('touchend',e=>{
   if(!start || (window.visualViewport?.scale||1)>1.01) return;

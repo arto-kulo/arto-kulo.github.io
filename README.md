@@ -23,6 +23,10 @@ Kelola role/permission, edit dan reset password pengguna, branding/logo dan popu
 
 Pembaruan v8: ganti `Fitur.gs`, Deploy New version, unggah seluruh `frontend/` (tanpa migrasi).
 
+Pembaruan v11: tambah `Akses.gs`, ganti `Fitur.gs` dan `Router.gs`, aktifkan Services > Drive API, jalankan `perbarui` sekali, Deploy New version, unggah seluruh `frontend/`.
+
+Pembaruan v12: tambah `Final.gs`, ganti `Akses.gs` dan `Code.gs`, jalankan `perbarui`, Deploy New version, unggah seluruh `frontend/`.
+
 ## Sudah ada
 Hub menu, geser antar menu, notifikasi, menu profil,
 Format ribuan, ubah rekening, tab per bagian, aset, kewajiban, piutang, tagihan, investasi,
