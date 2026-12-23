@@ -58,12 +58,23 @@
   new MutationObserver(()=>{ const now=document.body.classList.contains('in'); if(now!==signed){ signed=now; help.classList.remove('gone'); $('#helpx').classList.remove('gone'); } }).observe(document.body,{attributes:true,attributeFilter:['class']});
   $('#akun #out').insertAdjacentHTML('beforebegin',`<button type="button" class="am-item" data-help>${bi('whatsapp')} Help Desk</button>`);
 
+  // Petunjuk 5 detik: Help Desk kini dibuka lewat menu akun
+  document.body.insertAdjacentHTML('beforeend','<div id="coach" class="gone" role="status"></div>');
+  let timer;
+  const endCoach=()=>{ clearTimeout(timer); $('#coach').classList.add('gone'); $('#me').classList.remove('spot'); };
+  const coach=()=>{ if(!document.body.classList.contains('in')) return; scrollTo(0,0);
+    const c=$('#coach'), r=$('#me').getBoundingClientRect();
+    c.innerHTML='<strong>Help Desk disembunyikan</strong><span>Butuh bantuan? Ketuk foto profil, lalu pilih Help Desk.</span>';
+    c.style.top=r.bottom+14+'px'; c.style.right=Math.max(8,innerWidth-r.right-4)+'px';
+    c.classList.remove('gone'); $('#me').classList.add('spot'); clearTimeout(timer); timer=setTimeout(endCoach,5000); };
+  $('#me').addEventListener('click',endCoach); $('#coach').onclick=endCoach;
+
   document.addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return;
-    if(b.id==='helpx')hide();
+    if(b.id==='helpx'){ hide(); coach(); }
     if(b.hasAttribute('data-help')){ if($('#akun').matches(':popover-open')) $('#akun').hidePopover(); help.click(); }
     if(b.dataset.ic){ target('bi:'+b.dataset.ic); p.close(); }
     if(b.dataset.cf!==undefined){ catType=b.dataset.cf; document.querySelectorAll('[data-cf]').forEach(c=>c.setAttribute('aria-pressed',c===b)); render(); }
     if(b.dataset.acc) acc.setIcon(data.accounts.find(a=>a.account_id===b.dataset.acc)?.icon);
-    if(b.dataset.cat) cat.setIcon(data.categories.find(c=>c.category_id===b.dataset.cat)?.icon);
+    if(b.dataset.cat) cat.setIcon(catIcon(data.categories.find(c=>c.category_id===b.dataset.cat)));
   });
 })();

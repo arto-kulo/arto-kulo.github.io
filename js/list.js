@@ -36,7 +36,7 @@ const sv=[...document.querySelectorAll('[data-view=budget]>section')].find(x=>x.
 sv.querySelector('h2').insertAdjacentHTML('afterend','<ul id="savs"></ul>');
 const row = (t,see) => {
   const a=data.accounts.find(x=>x.account_id===(t.account_id||t.destination_account_id)), c=data.categories.find(x=>x.category_id===t.category_id);
-  const body=`${iconOf(c?.icon||a?.icon,`<i class="bi bi-${t.transaction_type==='Transfer'?'arrow-left-right':'wallet2'}" aria-hidden="true"></i>`)}<span>${see?TYPE[t.transaction_type]:esc(t.transaction_date)}<br><small>${esc(a?.account_name)} ${esc(c?.category_name)} ${see?'':esc(t.description)}</small></span><b class="money">${rp(t.amount)}</b>`;
+  const body=`${iconOf(catIcon(c)||a?.icon,`<i class="bi bi-${t.transaction_type==='Transfer'?'arrow-left-right':'wallet2'}" aria-hidden="true"></i>`)}<span>${see?TYPE[t.transaction_type]:esc(t.transaction_date)}<br><small>${esc(a?.account_name)} ${esc(c?.category_name)} ${see?'':esc(t.description)}</small></span><b class="money">${rp(t.amount)}</b>`;
   return `<li class="${esc(t.transaction_type)}">${see?`<button class="row" data-see="${esc(t.transaction_id)}">${body}</button>`:`<div class="row">${body}</div>`}</li>`;
 };
 function server(ul, type, draw){

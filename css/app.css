@@ -119,3 +119,9 @@ body:not(.in) #helpx{display:none}
 button.row,div.row{display:flex;justify-content:flex-start;align-items:center;gap:12px;width:100%}
 button.row>i,button.row>img.ic,div.row>i,div.row>img.ic{flex:0 0 32px;width:32px;text-align:center;font-size:22px}
 button.row>span,div.row>span{flex:1;min-width:0;text-align:left}button.row>b,div.row>b{margin-left:auto;white-space:nowrap}
+#coach{position:fixed;z-index:20;width:min(260px,calc(100vw - 32px));display:flex;flex-direction:column;gap:4px;padding:14px 16px;border-radius:16px;background:var(--color-primary);color:#fff;box-shadow:0 12px 32px #0005;transition:opacity .6s,filter .6s,transform .6s,visibility .6s}
+#coach::before{content:"";position:absolute;top:-7px;right:16px;width:14px;height:14px;background:inherit;transform:rotate(45deg)}
+#coach.gone{opacity:0;filter:blur(8px);transform:translateY(-6px);visibility:hidden}
+#me.spot{border-radius:999px;box-shadow:0 0 0 3px var(--color-accent),0 0 0 9px #d6a84f55;animation:ring 1.2s ease-in-out infinite}
+@keyframes ring{50%{box-shadow:0 0 0 3px var(--color-accent),0 0 0 14px #d6a84f22}}
+@media(prefers-reduced-motion:reduce){#me.spot{animation:none}}
