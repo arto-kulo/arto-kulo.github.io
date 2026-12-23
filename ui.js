@@ -1,9 +1,17 @@
 const ic = n => `<i class="bi bi-${n}" aria-hidden="true"></i>`;
 const MENU = {budget:[['Perencanaan',[['Anggaran','pie-chart'],['Tujuan keuangan','bullseye'],['Tambah tabungan','piggy-bank']]]],
-  more:[['Keuangan',[['Rekening','wallet2'],['Kategori','tags']]],['Harta & utang',[['Aset','house-door'],['Investasi','graph-up'],['Piutang','person-up'],['Kewajiban','credit-card']]],['Rutin',[['Tagihan','receipt']]],['Administrasi',[['Tambah pengguna','person-plus']]]]};
+  more:[['Keuangan',[['Rekening','wallet2'],['Kategori','tags']]],['Harta & utang',[['Aset','house-door'],['Investasi','graph-up'],['Piutang','person-up'],['Kewajiban','credit-card']]],['Rutin',[['Tagihan','receipt']]],['Data',[['Laporan','file-earmark-bar-graph']]],['Administrasi',[['Tambah pengguna','person-plus'],['Sistem','gear']]]]};
 let view='home';
 const secs = v => [...document.querySelectorAll(`[data-view=${v}]>section`)];
-const allowed = s => s.id!=='admin' || data?.perms.includes('users.create');
+const allowed = s => { const p = s.id==='admin'?'users.create':s.dataset.perm; return !p || data?.perms.includes(p); };
+// Modul sekunder dimuat saat menunya dibuka
+const MODULES = {scan:'scan', more:'extra'}, loaded = {};
+function lazy(v){
+  const m=MODULES[v]; if(!m || loaded[m] || !data) return;
+  const s=loaded[m]=document.createElement('script'); s.src=`js/modules/${m}.js`;
+  s.onerror=()=>{ delete loaded[m]; s.remove(); $('#msg').textContent='Modul gagal dimuat. Periksa koneksi.'; };
+  document.body.append(s);
+}
 function open_(v,s){
   secs(v).forEach(x=>x.hidden=x!==s);
   $(`[data-view=${v}]>.hub`).hidden=!!s;
@@ -17,18 +25,12 @@ for(const v of Object.keys(MENU)){
   secs(v).forEach(s=>s.insertAdjacentHTML('afterbegin',`<button type="button" class="ghost" data-back="${v}">${ic('arrow-left')} Kembali</button>`));
   $(`[data-view=${v}]`).insertAdjacentHTML('afterbegin','<div class="hub"></div>');
 }
-function onShow(v){ view=v; $('#kebab').hidden=!MENU[v]; if(MENU[v] && data){ $(`[data-view=${v}]>.hub`).innerHTML=cards(v); open_(v,null); } }
+function onShow(v){ if(v!=='trx') window.hlId=null; view=v; lazy(v); $('#kebab').hidden=!MENU[v]; if(MENU[v] && data){ $(`[data-view=${v}]>.hub`).innerHTML=cards(v); open_(v,null); } }
 function ui(){
   document.body.classList.add('in');
   for(const v in MENU) $(`[data-view=${v}]>.hub`).innerHTML=cards(v);
   const current = MENU[view] && secs(view).find(s=>!s.hidden); if(MENU[view]) open_(view,current||null);
-  const p=data.profile; $('#uname').textContent=p.username; ['full_name','email','phone'].forEach(k=>$('#pf').elements[k].value=p[k]||'');
-  let day='';
-  $('#rlist').innerHTML=data.transactions.slice(0,5).map(t=>{
-    const a=data.accounts.find(x=>x.account_id===(t.account_id||t.destination_account_id)), c=data.categories.find(x=>x.category_id===t.category_id);
-    const head=t.transaction_date!==day?`<li><h3>${esc(day=t.transaction_date)}</h3></li>`:'';
-    return head+`<li class="${esc(t.transaction_type)}"><button class="row" data-see="${esc(t.transaction_id)}"><span>${TYPE[t.transaction_type]}<br><small>${esc(a?.account_name)} ${esc(c?.category_name)}</small></span><b class="money">${rp(t.amount)}</b></button></li>`;
-  }).join('')||'<li>Belum ada transaksi.</li>';
+  const p=data.profile; $('#uname').textContent=p.username; if($('#pf fieldset').disabled) ['full_name','email','phone'].forEach(k=>$('#pf').elements[k].value=p[k]||'');
   const soon = d => (Date.parse(d)-Date.now())/864e5<=7, notes=[];
   for(const [k,l] of [['bills','Tagihan'],['liabilities','Kewajiban'],['receivables','Piutang']]) (data.items[k]||[]).filter(x=>x.value>0&&soon(x.date)).forEach(x=>notes.push(`${l} ${x.name}: jatuh tempo ${x.date}`));
   data.budgets.filter(b=>b.used>=b.amount*.8).forEach(b=>notes.push(`Anggaran ${data.categories.find(c=>c.category_id===b.category_id)?.category_name||''} ${b.period} terpakai ${Math.round(b.used/b.amount*100)}%`));
@@ -36,6 +38,7 @@ function ui(){
   $('#count').textContent=notes.length||''; $('#bell').setAttribute('aria-label',`Notifikasi, ${notes.length}`);
 }
 function uiOut(){
+  $('#pf fieldset').disabled=true; $('#savs')?.replaceChildren();
   document.body.classList.remove('in'); document.querySelectorAll('dialog[open]').forEach(d=>d.close());
   $('#me').innerHTML=ic('person-circle'); $('#count').textContent=''; $('#nlist').textContent=''; $('#uname').textContent=''; $('#login').hidden=false;
 }
@@ -52,6 +55,8 @@ document.addEventListener('click', e=>{
   const b=e.target.closest('button'); if(!b) return;
   if(b.classList.contains('x')) b.closest('dialog').close();
   if(b.id==='eye') b.firstElementChild.className='bi bi-eye'+($('#app').classList.contains('masked')?'-slash':'');
+  if(b.id==='help'){ $('#hd').showModal(); const box=$('#hd div'); box.textContent='Memuat…';
+    api('helpdesk.get').then(h=>box.innerHTML=h.wa?`<p>${esc(h.admin)}<br>${esc(h.info)}</p><a href="https://wa.me/${esc(h.wa)}" target="_blank" rel="noopener">Hubungi lewat WhatsApp</a>`:'Kontak belum diatur.').catch(e=>box.textContent=e.message); }
   if(b.id==='me') $('#profile').showModal();
   if(b.id==='bell') $('#notif').showModal();
   if(b.id==='kebab'){ $('#menu>div').innerHTML=cards(view); $('#menu').showModal(); }
@@ -59,7 +64,7 @@ document.addEventListener('click', e=>{
   if(b.dataset.back) open_(b.dataset.back,null);
   if(b.closest('.quick') && b.dataset.go==='more') open_('more',secs('more').find(s=>s.dataset.title==='Rekening'));
   if(b.dataset.see){
-    $('[data-tab=""]').click(); show('trx');
+    window.hlId=b.dataset.see; $('[data-tab=""]').click(); show('trx');
     const li=$(`#trx li[data-id="${CSS.escape(b.dataset.see)}"]`);
     if(li){ li.classList.add('hl'); li.scrollIntoView({block:'center'}); li.focus({preventScroll:true}); }
   }

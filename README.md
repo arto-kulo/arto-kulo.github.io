@@ -16,6 +16,13 @@ Pembaruan v5: tempel ulang `Code.gs`, Deploy New version (tanpa migrasi), unggah
 
 Pembaruan v6: di Apps Script buat file `Config.gs`, `Database.gs`, `Cache.gs`, `Response.gs`, `Router.gs`, ganti isi `Code.gs`, lalu Deploy New version. Unggah seluruh `frontend/` (termasuk folder `js`). Lihat `PERFORMA.md`.
 
+Pembaruan v7: tambah `Fitur.gs`, ganti `Router.gs`, aktifkan Services > Drive API (v3), jalankan `migrasi7` (izinkan akses), Deploy New version, unggah seluruh `frontend/`.
+
+## Belum ada
+Kelola role/permission, edit dan reset password pengguna, branding/logo dan popup info, restore dari aplikasi (pulihkan manual dari salinan di Drive), grafik, histori beli/jual investasi.
+
+Pembaruan v8: ganti `Fitur.gs`, Deploy New version, unggah seluruh `frontend/` (tanpa migrasi).
+
 ## Sudah ada
 Hub menu, geser antar menu, notifikasi, menu profil,
 Format ribuan, ubah rekening, tab per bagian, aset, kewajiban, piutang, tagihan, investasi,
@@ -23,10 +30,6 @@ Anggaran, tujuan dan tabungan, avatar, tema per pengguna,
 Design system v1.0, ganti password, tambah/arsip kategori, ubah transaksi,
 Login, Ingat saya, logout, pembatasan percobaan login, izin di backend, isolasi data per user_id, audit log dasar,
 tambah pengguna, tambah rekening, pemasukan/pengeluaran/transfer, batalkan transaksi, saldo, ringkasan bulanan.
-
-## Belum ada
-Kelola role/permission dan pengguna, profil lengkap, reset password, ubah kategori, edit/arsip/penyesuaian saldo,
-filter tanggal/rekening, grafik, Fase 3-6 (Smart Scan, Help Desk, branding, backup, laporan, PWA).
 
 ## Catatan keamanan
 Hash password memakai PBKDF2 1000 iterasi + pepper, jauh di bawah rekomendasi (ratusan ribu iterasi).
