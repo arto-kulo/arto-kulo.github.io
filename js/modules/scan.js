@@ -1,10 +1,15 @@
 (()=>{
   const s=$('[data-view=scan] section');
-  s.querySelector('p').textContent='Foto struk dikecilkan sampai 100 KB. Periksa hasilnya sebelum disimpan.';
-  s.insertAdjacentHTML('beforeend','<label>Foto struk<input type="file" id="receipt" accept="image/*" capture="environment"></label><p id="hasil" role="status"></p>');
-  $('#receipt').onchange=e=>{ const file=e.target.files[0]; if(!file) return; run(e.target, async()=>{
-    const r=await api('smartscan.process',{data:await shrink(file,1600)}); e.target.value='';
-    compose('Expense'); const f=$('#tf').elements; f.amount.value=r.amount?fmt(r.amount):''; f.transaction_date.value=r.date; f.description.value=r.merchant;
-    return r.duplicate?'Peringatan: ada transaksi dengan nominal dan tanggal yang sama. Periksa sebelum menyimpan.':'Periksa nominal, tanggal, dan kategori, lalu simpan.';
-  }); };
+  s.querySelector('p').textContent='Foto struk Anda, lalu periksa hasilnya sebelum disimpan. Pastikan total dan tanggal terlihat jelas.';
+  s.insertAdjacentHTML('beforeend',`<div class="cards">${[['cam','camera-fill','Jepret struk'],['gal','image','Pilih dari galeri']].map(([k,i,l])=>`<button type="button" data-pick="${k}"><i class="bi bi-${i}" aria-hidden="true"></i><span>${l}</span></button>`).join('')}</div><input type="file" id="cam" accept="image/*" capture="environment" hidden><input type="file" id="gal" accept="image/*" hidden><p id="hasil" role="status"></p>`);
+  s.addEventListener('click',e=>{ const b=e.target.closest('[data-pick]'); if(b) $('#'+b.dataset.pick).click(); });
+  for(const input of s.querySelectorAll('input[type=file]')) input.onchange=()=>{ const file=input.files[0]; if(!file) return; input.value=''; const btn=s.querySelector(`[data-pick=${input.id}]`);
+    run(btn, async()=>{
+      $('#hasil').textContent='Membaca struk, mohon tunggu…';
+      try{
+        const r=await api('smartscan.process',{data:await shrink(file,1600)});
+        compose('Expense'); const f=$('#tf').elements; f.amount.value=r.amount?fmt(r.amount):''; f.transaction_date.value=r.date; f.description.value=r.merchant;
+        return r.duplicate?'Sepertinya struk ini sudah pernah dicatat. Periksa sebelum menyimpan.':'Struk terbaca. Periksa nominal dan kategori, lalu simpan.';
+      } finally{ $('#hasil').textContent=''; }
+    }); };
 })();
