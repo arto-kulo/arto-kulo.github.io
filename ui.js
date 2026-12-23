@@ -57,7 +57,7 @@ document.addEventListener('click', e=>{
   if(b.classList.contains('x')) b.closest('dialog').close();
   if(b.id==='eye') b.firstElementChild.className='bi bi-eye'+($('#app').classList.contains('masked')?'-slash':'');
   if(b.id==='help'){ $('#hd').showModal(); const box=$('#hd div'); box.textContent='Memuat…';
-    api('helpdesk.get').then(h=>box.innerHTML=h.wa?`<p>${esc(h.admin)}<br>${esc(h.info)}</p><a href="https://wa.me/${esc(h.wa)}" target="_blank" rel="noopener">Hubungi lewat WhatsApp</a>`:'Kontak belum diatur. Super Admin bisa mengisinya di Lainnya > Sistem.').catch(e=>box.textContent=e.message); }
+    api('helpdesk.public').then(h=>box.innerHTML=h.wa?`${!token&&h.image?`<img class="hd-img" alt="Gambar Help Desk" src="data:image/png;base64,${esc(h.image)}">`:''}<p>${esc(h.admin)}<br>${esc(h.info)}</p><a href="https://wa.me/${esc(h.wa)}" target="_blank" rel="noopener">Hubungi lewat WhatsApp</a>`:'Kontak belum diatur. Super Admin bisa mengisinya di Lainnya > Sistem.').catch(e=>box.textContent=e.message); }
   if(b.id==='logo') $('#about').showModal();
   if(b.id==='bell') $('#notif').showModal();
   if(b.id==='kebab'){ $('#menu>div').innerHTML=cards(view); $('#menu').showModal(); }

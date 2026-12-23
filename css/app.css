@@ -79,3 +79,12 @@ body{padding-top:env(safe-area-inset-top,0px)}main{padding-bottom:calc(96px + en
 #access label:has(>input[type=checkbox]){display:flex;align-items:center;gap:10px;min-height:44px;border-bottom:1px solid var(--color-border);margin:0}#access details button{margin:12px 0}
 #kebab{display:none!important}@media(max-width:339px){#kebab:not([hidden]){display:inline-block!important}}
 nav .scan{margin-top:0;background:none;color:var(--color-text-secondary);border-radius:0}nav .scan[aria-current]{background:none;color:var(--color-text-main)}
+button[aria-busy=true]::after{content:"";display:inline-block;width:14px;height:14px;margin-left:8px;border:2px solid currentColor;border-right-color:transparent;border-radius:99px;vertical-align:middle;animation:spin .8s linear infinite}
+body:not(.in) #help{display:block;bottom:24px}
+.ucard .acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.ucard .acts button{width:auto}
+.badge{display:inline-block;padding:2px 10px;border-radius:99px;font-size:12px;font-weight:700}.badge.ok{background:#DCFCE7;color:#14532D}.badge.bad{background:#FEE2E2;color:#7F1D1D}.badge.warn{background:#FEF3C7;color:#78350F}.badge.info{background:#DBEAFE;color:#1E3A8A}
+label.chk{display:flex;align-items:center;gap:10px;min-height:44px;margin:0;border-bottom:1px solid var(--color-border)}label.chk input{width:auto}
+#tour{position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;background:none;box-shadow:none;border-radius:0;animation:none;overflow:hidden}#tour::before{display:none}#tour::backdrop{background:none;backdrop-filter:none}
+#tour .hole{position:fixed;border-radius:14px;border:2px solid var(--color-accent);box-shadow:0 0 0 9999px #000a}
+#tour .tip{position:fixed;left:16px;right:16px;max-width:360px;margin:auto;padding:16px;border-radius:16px;background:var(--color-surface);color:var(--color-text-main)}#tour .tip h2{margin:4px 0}#tour .tip button{width:auto;margin-right:8px}
+@media(prefers-reduced-motion:reduce){button[aria-busy=true]::after{animation:none}}

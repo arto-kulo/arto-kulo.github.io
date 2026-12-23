@@ -31,7 +31,7 @@
   let fetched=false;
   const refresh=()=>api('image.get').then(r=>{ apply(r); try{ localStorage.setItem('ak-img',JSON.stringify(r)); }catch{} }).catch(()=>{});
   $('#me').addEventListener('click',()=>{ if(!fetched){ fetched=true; refresh(); } });
-  $('#help').addEventListener('click',refresh);
+  $('#help').addEventListener('click',()=>{ if(token) refresh(); });
   window.systemTools=()=>{
     const s=$('#system'); if($('#brand')||!data.perms.includes('helpdesk.edit')) return;
     s.insertAdjacentHTML('beforeend',`<div id="brand">${[['LOGO','Ganti logo aplikasi'],['HELP','Gambar Help Desk']].map(([k,l])=>`<label>${l}<input type="file" accept="image/*" data-img="${k}"></label>`).join('')}

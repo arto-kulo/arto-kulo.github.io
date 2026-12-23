@@ -1,28 +1,17 @@
-# Pembaruan ArtoKulo v13
+# Pembaruan ArtoKulo v14 (syarat: v13 sudah terpasang)
 
-Syarat: v12 sudah terpasang (termasuk `perbarui` di Apps Script). Backend TIDAK berubah, tidak perlu Deploy ulang.
+## A. Apps Script (kerjakan dulu)
+1. Ganti isi `Router.gs` dan `Akses.gs` dengan file di folder `backend/`.
+2. Deploy > Manage deployments > ikon pensil > Version: New version > Deploy.
+   Tidak perlu menjalankan fungsi migrasi.
 
-## File yang diganti di repositori arto-kulo.github.io
-| File di zip | Aksi |
-|---|---|
-| `index.html` | ganti |
-| `service-worker.js` | ganti |
-| `css/app.css` | ganti |
-| `js/modules/akses.js` | ganti |
-| `js/overview.js` | file baru |
+## B. GitHub (arto-kulo.github.io)
+Unggah isi folder `frontend/` (struktur folder tetap), lalu Commit:
+`index.html`, `ui.js`, `service-worker.js`, `css/app.css`, `js/api.js`, `js/final.js`, `js/modules/akses.js`, `js/tour.js` (baru).
 
-## Langkah
-1. Ekstrak zip di komputer.
-2. Buka repositori di GitHub > Add file > Upload files.
-3. Seret `index.html`, `service-worker.js`, folder `css`, dan folder `js` sekaligus (struktur folder harus tetap).
-4. Klik Commit changes, tunggu 1-2 menit.
-5. Buka situs, muat ulang dua kali (cache service worker).
+## C. Cek (muat ulang dua kali)
+- Login: tombol Masuk berputar, isian tidak hilang, tombol WhatsApp ada di kanan bawah.
+- Tur muncul saat pertama masuk; bisa Lewati. Ulangi lewat menu akun.
+- Lainnya > Hak akses: kartu Pengguna, Role & izin, Audit log; tombol + untuk tambah role.
 
-## Cek hasil
-- Beranda: tombol Overview di samping ikon mata; navbar Beranda sudah aktif.
-- Overview: pilih bulan dan Masuk/Keluar/Transfer, lalu ketuk "Lihat detail arus kas".
-- Lainnya > Sistem dan Hak akses: tampil sebagai kartu ikon.
-
-## Pesan di Console
-- "Could not establish connection" dan "message channel closed": berasal dari ekstensi browser, bukan ArtoKulo. Cek di jendela Incognito tanpa ekstensi.
-- "Banner not shown ... preventDefault()": informasi normal karena ajakan pasang memakai kartu sendiri.
+Catatan: nomor WhatsApp dan gambar Help Desk kini bisa dilihat tanpa login.

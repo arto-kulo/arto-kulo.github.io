@@ -61,7 +61,7 @@
  <label>Username<input name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>
  <label for="pw">Password</label><div class="pw"><input id="pw" name="password" type="password" autocomplete="current-password" required><button type="button" id="peek" class="ghost" aria-label="Tampilkan password" aria-pressed="false"><i class="bi bi-eye" aria-hidden="true"></i></button></div>
  <label><input name="remember" type="checkbox"> Ingat saya</label><button>Masuk</button>
- <p>Lupa password? Hubungi Super Admin.</p>
+ 
 </form>
 <div id="app" hidden><nav aria-label="Menu utama"><button data-go="home" aria-current="page"><i class="bi bi-house" aria-hidden="true"></i> <br>Beranda</button><button data-go="trx"><i class="bi bi-list-ul" aria-hidden="true"></i> <br>Transaksi</button><button data-go="scan" class="scan"><i class="bi bi-upc-scan" aria-hidden="true"></i> <br>Smart Scan</button><button data-go="budget"><i class="bi bi-pie-chart" aria-hidden="true"></i> <br>Anggaran</button><button data-go="more"><i class="bi bi-grid" aria-hidden="true"></i> <br>Lainnya</button></nav>
 <div data-view="home"><p id="hello"></p>
@@ -192,10 +192,10 @@ const net = busy => { const [i,l] = !navigator.onLine?['wifi-off','Offline']:bus
 addEventListener('online',()=>net()); addEventListener('offline',()=>net()); net();
 async function run(button, job){
   net(true); $('#msg').textContent='';
-  button.disabled=true;
+  button.disabled=true; button.setAttribute('aria-busy','true');
   try{ const done = await job(); $('#msg').textContent = done||''; }
   catch(e){ $('#msg').textContent = e instanceof TypeError ? 'Koneksi gagal. Belum pasti tersimpan. Tekan simpan lagi dengan isian yang sama; tidak akan tercatat ganda.' : e.message; }
-  button.disabled=false; net();
+  button.disabled=false; button.removeAttribute('aria-busy'); net();
 }
 document.addEventListener('submit', e=>{
   e.preventDefault();
@@ -206,7 +206,7 @@ document.addEventListener('submit', e=>{
     if(f.dataset.id){ p.id=f.dataset.id; p.seen=f.dataset.seen; }
     const r = await api(action,p);
     if(f.id==='tf') store.clearDraft();
-    if(action==='auth.login'){ token=r.token; (p.remember?localStorage:sessionStorage).setItem('ak',token); f.reset(); await load(); return; }
+    if(action==='auth.login'){ token=r.token; (p.remember?localStorage:sessionStorage).setItem('ak',token); $('#load').hidden=false; try{ await load(); f.reset(); } finally{ $('#load').hidden=true; } return; }
     clearEdit(f); f.closest('dialog.sheet')?.close(); if(f.id==='pf') f.querySelector('fieldset').disabled=true; await load(); if(f.id==='tf'){ compose('Expense'); show('trx'); } return 'Tersimpan di server.';
   });
 });
@@ -271,4 +271,4 @@ document.addEventListener('click', e=>{
   if(b.dataset.del) run(b, async()=>{ await api(b.dataset.del+'.archive',{id:b.dataset.id}); return after('Diarsipkan.')(); });
   if(b.dataset.pay) run(b, async()=>{ await api('bills.pay',{id:b.dataset.pay,seen:data.items.bills.find(x=>x.id===b.dataset.pay).date}); return after('Tagihan dibayar.')(); });
 });
-</script><script src="ui.js"></script><script src="js/list.js"></script><script src="js/pwa.js"></script><script src="js/final.js"></script><script src="js/overview.js"></script></body></html>
+</script><script src="ui.js"></script><script src="js/list.js"></script><script src="js/pwa.js"></script><script src="js/final.js"></script><script src="js/overview.js"></script><script src="js/tour.js"></script></body></html>

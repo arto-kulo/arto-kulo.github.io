@@ -1,4 +1,4 @@
-const READS = ['app.bootstrap','avatar.get','transactions.list','reports.export','helpdesk.get','users.list','image.get','backup.list'], inflight = new Map(), secretKeys = new Map();
+const READS = ['app.bootstrap','avatar.get','transactions.list','reports.export','helpdesk.get','helpdesk.public','users.list','image.get','backup.list'], inflight = new Map(), secretKeys = new Map();
 // Kunci idempotensi bertahan sampai server menjawab, sehingga kirim ulang tidak ganda
 function idemKey(sig, secret){
   let all={}; try{ all=JSON.parse(localStorage.getItem('ak-idem'))||{}; }catch{}
