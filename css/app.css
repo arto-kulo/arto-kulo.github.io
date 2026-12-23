@@ -115,3 +115,7 @@ dialog.typing:not(#tour){top:8px;bottom:auto;margin-top:0;max-height:62dvh}html:
 #about{text-align:center}#about img{display:block;margin:8px auto}
 #help,#helpx{transition:opacity .5s,filter .5s,transform .5s,visibility .5s}.gone{opacity:0;filter:blur(8px);transform:scale(.6);visibility:hidden}
 #helpx{position:fixed;right:10px;bottom:calc(132px + env(safe-area-inset-bottom,0px));width:28px;min-height:28px;padding:0;border-radius:99px;z-index:3;background:var(--color-surface);color:var(--color-text-main)}body:not(.in) #helpx{bottom:68px}
+body:not(.in) #helpx{display:none}
+button.row,div.row{display:flex;justify-content:flex-start;align-items:center;gap:12px;width:100%}
+button.row>i,button.row>img.ic,div.row>i,div.row>img.ic{flex:0 0 32px;width:32px;text-align:center;font-size:22px}
+button.row>span,div.row>span{flex:1;min-width:0;text-align:left}button.row>b,div.row>b{margin-left:auto;white-space:nowrap}

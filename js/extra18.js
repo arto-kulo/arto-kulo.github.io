@@ -53,12 +53,13 @@
   // Help Desk bisa ditutup; tetap tersedia lewat menu akun dan halaman masuk
   const help=$('#help'); help.insertAdjacentHTML('afterend',`<button type="button" id="helpx" aria-label="Sembunyikan tombol Help Desk">${bi('x')}</button>`);
   const hide=()=>{ help.classList.add('gone'); $('#helpx').classList.add('gone'); };
-  if(localStorage.getItem('ak-nohelp')) hide();
-  $('#login').insertAdjacentHTML('beforeend','<button type="button" class="ghost" data-help>Butuh bantuan? Buka Help Desk</button>');
+  // Muncul kembali setiap kali status masuk berubah (login atau logout)
+  let signed=document.body.classList.contains('in');
+  new MutationObserver(()=>{ const now=document.body.classList.contains('in'); if(now!==signed){ signed=now; help.classList.remove('gone'); $('#helpx').classList.remove('gone'); } }).observe(document.body,{attributes:true,attributeFilter:['class']});
   $('#akun #out').insertAdjacentHTML('beforebegin',`<button type="button" class="am-item" data-help>${bi('whatsapp')} Help Desk</button>`);
 
   document.addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return;
-    if(b.id==='helpx'){ hide(); localStorage.setItem('ak-nohelp','1'); }
+    if(b.id==='helpx')hide();
     if(b.hasAttribute('data-help')){ if($('#akun').matches(':popover-open')) $('#akun').hidePopover(); help.click(); }
     if(b.dataset.ic){ target('bi:'+b.dataset.ic); p.close(); }
     if(b.dataset.cf!==undefined){ catType=b.dataset.cf; document.querySelectorAll('[data-cf]').forEach(c=>c.setAttribute('aria-pressed',c===b)); render(); }
