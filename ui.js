@@ -1,6 +1,6 @@
 const ic = n => `<i class="bi bi-${n}" aria-hidden="true"></i>`;
 const MENU = {budget:[['Perencanaan',[['Anggaran','pie-chart'],['Tujuan keuangan','bullseye'],['Tambah tabungan','piggy-bank']]]],
-  more:[['Keuangan',[['Rekening','wallet2'],['Kategori','tags']]],['Harta & utang',[['Aset','house-door'],['Investasi','graph-up'],['Piutang','person-up'],['Kewajiban','credit-card']]],['Rutin',[['Tagihan','receipt']]],['Data',[['Laporan','file-earmark-bar-graph']]],['Administrasi',[['Tambah pengguna','person-plus'],['Sistem','gear'],['Hak akses','shield-lock']]]]};
+  more:[['Keuangan',[['Rekening','wallet2'],['Kategori','tags']]],['Harta & utang',[['Aset','house-door'],['Investasi','graph-up'],['Piutang','person-up'],['Kewajiban','credit-card']]],['Rutin',[['Tagihan','receipt']]],['Data',[['Laporan','file-earmark-bar-graph']]],['Administrasi',[['Gestur','hand-index'],['Tambah pengguna','person-plus'],['Sistem','gear'],['Hak akses','shield-lock']]]]};
 let view='home';
 const secs = v => [...document.querySelectorAll(`[data-view=${v}]>section`)];
 const allowed = s => { const p = s.id==='admin'?'users.create':s.dataset.perm; return !p || data?.perms.includes(p); };
@@ -57,7 +57,7 @@ document.addEventListener('click', e=>{
   if(b.classList.contains('x')) b.closest('dialog').close();
   if(b.id==='eye') b.firstElementChild.className='bi bi-eye'+($('#app').classList.contains('masked')?'-slash':'');
   if(b.id==='help'){ $('#hd').showModal(); const box=$('#hd div'); box.textContent='Memuat…';
-    api('helpdesk.public').then(h=>box.innerHTML=h.wa?`${!token&&h.image?`<img class="hd-img" alt="Gambar Help Desk" src="data:image/png;base64,${esc(h.image)}">`:''}<p>${esc(h.admin)}<br>${esc(h.info)}</p><a href="https://wa.me/${esc(h.wa)}" target="_blank" rel="noopener">Hubungi lewat WhatsApp</a>`:'Kontak belum diatur. Super Admin bisa mengisinya di Lainnya > Sistem.').catch(e=>box.textContent=e.message); }
+    api('helpdesk.public').then(h=>box.innerHTML=h.wa?`${!token&&h.image?`<img class="hd-img" alt="Gambar Help Desk" src="data:image/png;base64,${esc(h.image)}">`:''}<p>${esc(h.admin)}<br>${esc(h.info)}</p><a class="wa-btn" href="https://wa.me/${esc(h.wa)}" target="_blank" rel="noopener"><i class="bi bi-whatsapp" aria-hidden="true"></i> Hubungi lewat WhatsApp</a>`:'Kontak belum diatur. Super Admin bisa mengisinya di Lainnya > Sistem.').catch(e=>box.textContent=e.message); }
   if(b.id==='logo') $('#about').showModal();
   if(b.id==='bell') $('#notif').showModal();
   if(b.id==='kebab'){ $('#menu>div').innerHTML=cards(view); $('#menu').showModal(); }
@@ -81,10 +81,14 @@ addEventListener('touchend',e=>{
   if(!start || (window.visualViewport?.scale||1)>1.01) return;
   const dx=e.changedTouches[0].clientX-start[0], dy=e.changedTouches[0].clientY-start[1];
   if(Math.abs(dx)<70 || Math.abs(dx)<2*Math.abs(dy)) return;
-  const step=dx<0?1:-1, list=MENU[view]?secs(view).filter(allowed):[], i=list.findIndex(s=>!s.hidden);
-  if(MENU[view] && i>=0) return open_(view, list[i+step]||(step<0?null:list[i]));
+  const step=dx<0?1:-1, g=window.gest?.()||{main:true,sub:true,subsub:true}, list=MENU[view]?secs(view).filter(allowed):[], i=list.findIndex(s=>!s.hidden);
+  if(i>=0){
+    const panel=list[i].querySelector('.panel:not([hidden])');
+    if(panel){ if(!g.subsub) return; const all=[...list[i].querySelectorAll('.panel')], j=all.indexOf(panel)+step; if(all[j]) all[0].parentElement.querySelector(':scope>.cards').children[j].click(); else if(step<0) panel.firstElementChild.click(); return; }
+    if(g.sub) open_(view, list[i+step]||(step<0?null:list[i])); return;
+  }
   const order=['home','trx','scan','budget','more'], next=order[order.indexOf(view)+step];
-  if(order.includes(view) && next) show(next);
+  if(g.main && order.includes(view) && next) show(next);
 },{passive:true});
 net();
 if(token) run($('#login button'), load).then(()=>{ $('#load').hidden=true; if(!data) $('#login').hidden=false; });
