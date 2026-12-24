@@ -32,4 +32,9 @@ async function send(action,payload,sig){
     throw new Error(r.error.message);
   }
 }
-if('serviceWorker' in navigator) navigator.serviceWorker.register('service-worker.js');
+// Versi baru: muat ulang sekali agar semua file berasal dari versi yang sama
+if('serviceWorker' in navigator){
+  const had=!!navigator.serviceWorker.controller; let done=false;
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{ if(had && !done){ done=true; location.reload(); } });
+  navigator.serviceWorker.register('service-worker.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});
+}

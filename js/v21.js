@@ -21,6 +21,12 @@
     data.budgets.filter(b=>b.used>=b.amount*.8).forEach(b=>notes.push({id:'b'+b.budget_id+(b.used>b.amount),text:`Anggaran ${data.categories.find(c=>c.category_id===b.category_id)?.category_name||''} ${b.period} terpakai ${Math.round(b.used/b.amount*100)}%`,view:'budget',title:'Anggaran',budget:b}));
     paint();
   };
+  let synced=0;
+  const resync=async()=>{ if(!data||!token||Date.now()-synced<5000) return; synced=Date.now();
+    try{ const f=await api('app.bootstrap'); data.read=f.read; build(); }catch{} };
+  $('#bell').addEventListener('click',resync);
+  document.addEventListener('visibilitychange',()=>{ if(!document.hidden) resync(); });
+  $('#akun').insertAdjacentHTML('beforeend','<small class="ver">ArtoKulo versi 23</small>');
   const baseUi=ui; window.ui=()=>{ baseUi(); build(); syncLock(); paintLock(); };
   function go(n){
     mark([n.id]); $('#notif').close(); show(n.view);
@@ -39,7 +45,7 @@
   const mine=()=>{ const c=read('ak-lock2'); return c.hash?c:null; };
   let cold=!!token && !sessionStorage.getItem('ak-open'), locked=false, type='pin', value=[], job=null, tries=0, drawing=false, busy=false;
   const keys=['1','2 ABC','3 DEF','4 GHI','5 JKL','6 MNO','7 PQRS','8 TUV','9 WXYZ','','0','del'];
-  document.body.insertAdjacentHTML('beforeend',`<dialog id="lock" aria-labelledby="lt"><h2 id="lt"></h2><p role="status"></p><div class="pins" aria-hidden="true">${'<i></i>'.repeat(6)}</div>
+  document.body.insertAdjacentHTML('beforeend',`<dialog id="lock" aria-labelledby="lt">${bi('lock-fill')}<h2 id="lt" tabindex="-1"></h2><p role="status"></p><div class="pins" aria-hidden="true">${'<i></i>'.repeat(6)}</div>
 <div class="pad">${keys.map(k=>{ const [n,a]=k.split(' '); return k===''?'<span></span>':k==='del'?`<button type="button" data-key="del" aria-label="Hapus angka">${bi('backspace')}</button>`:`<button type="button" data-key="${n}">${n}<small>${a||''}</small></button>`; }).join('')}</div>
 <div class="pattern"><svg viewBox="0 0 3 3" aria-hidden="true"><polyline/></svg>${[...Array(9)].map((_,i)=>`<button type="button" data-dot="${i}" aria-label="Titik ${i+1}" aria-pressed="false"></button>`).join('')}</div>
 <div class="lockfoot"><button type="button" data-l="forgot">Lupa?</button><button type="button" data-l="cancel">Batal</button></div></dialog>`);
@@ -50,7 +56,7 @@
   const say=m=>{ reset(); L.querySelector('p').textContent=m; };
   const submit=async()=>{ if(busy) return; if(type==='pattern'&&value.length<4) return say('Hubungkan minimal 4 titik.'); busy=true; try{ await job(value.join(type==='pin'?'':'-')); }finally{ busy=false; } };
   const ask=(t,title,fn,hint)=>{ type=t; job=fn; reset(); $('#lt').textContent=title; L.querySelector('p').textContent=hint||(t==='pin'?'Masukkan 6 angka.':'Gambar pola Anda.');
-    pins.hidden=pad.hidden=t!=='pin'; pat.hidden=t==='pin'; L.querySelector('[data-l=forgot]').style.visibility=locked?'visible':'hidden'; if(!L.open) L.showModal(); };
+    pins.hidden=pad.hidden=t!=='pin'; pat.hidden=t==='pin'; L.querySelector('[data-l=forgot]').style.visibility=locked?'visible':'hidden'; if(!L.open) L.showModal(); $('#lt').focus(); };
   const digit=k=>{ if(busy) return; if(k==='del') value.pop(); else if(value.length<6) value.push(k); paintValue(); if(value.length===6) setTimeout(submit,120); };
   pad.onclick=e=>{ const k=e.target.closest('[data-key]')?.dataset.key; if(k) digit(k); };
   L.addEventListener('keydown',e=>{ if(type!=='pin') return; if(/^\d$/.test(e.key)) digit(e.key); if(e.key==='Backspace') digit('del'); });
@@ -83,6 +89,7 @@
     if(b.dataset.read!==undefined) mark([notes[b.dataset.read].id]);
     if(b.id==='readall') mark(notes.map(n=>n.id));
     if(b.dataset.sum!==undefined){ const box=b.parentElement, o=box.querySelector('output'); box.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b)); o.classList.add('fade');
+      clearTimeout(o.hideTimer); o.hideTimer=setTimeout(()=>{ o.classList.add('fade'); setTimeout(()=>{ o.textContent=''; o.className=''; b.setAttribute('aria-pressed','false'); },250); },10000);
       setTimeout(()=>{ o.className=b.dataset.kind; o.textContent=`${b.dataset.label}: ${$('#app').classList.contains('masked')?'Rp ******':rp(+b.dataset.sum)}`; },220); }
     if(b.dataset.set){ const t=b.dataset.set, c=mine(), next=()=>t==='off'?(L.close(),save(null)):create(t);
       if(!c) next(); else ask(c.type,'Masukkan kunci saat ini',async v=>{ if(await check(v)) next(); else say('Belum cocok.'); }); }

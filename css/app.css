@@ -150,3 +150,6 @@ dialog#lock>*{margin:6px auto;max-width:300px}dialog#lock [hidden]{display:none!
 #lock .pattern button{width:88px;height:88px;background:none;margin:0;position:relative;border:0}#lock .pattern button::after{content:"";position:absolute;inset:37px;border-radius:50%;background:#fff}#lock .pattern button[aria-pressed=true]::after{inset:32px;background:var(--color-accent)}
 .pattern svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.pattern polyline{fill:none;stroke:var(--color-accent);stroke-width:.04}
 .lockfoot{display:flex;justify-content:space-between;width:100%;margin-top:28px!important}#lock .lockfoot button{width:auto;background:none;font-weight:400}
+#lt:focus{outline:none}#lock .pattern button:focus:not(:focus-visible){outline:none}#lock .pattern button:focus-visible{outline:2px solid #fff;outline-offset:-24px;border-radius:50%}
+dialog#lock>i.bi-lock-fill{font-size:28px}#lock .pad button{font-weight:600}#lock .pad{grid-template-columns:repeat(3,72px);justify-content:center}#lock .lockfoot button{text-decoration:underline;font-weight:600}
+.ver{display:block;text-align:center;padding:6px;color:var(--color-text-secondary)}
