@@ -125,3 +125,14 @@ button.row>span,div.row>span{flex:1;min-width:0;text-align:left}button.row>b,div
 #me.spot{border-radius:999px;box-shadow:0 0 0 3px var(--color-accent),0 0 0 9px #d6a84f55;animation:ring 1.2s ease-in-out infinite}
 @keyframes ring{50%{box-shadow:0 0 0 3px var(--color-accent),0 0 0 14px #d6a84f22}}
 @media(prefers-reduced-motion:reduce){#me.spot{animation:none}}
+#bell{position:relative;color:var(--color-accent)}#count{display:none}#bell.has #count{display:block;position:absolute;top:2px;right:0;min-width:18px;height:18px;padding:0 4px;border-radius:99px;background:#D32F2F;color:#fff;border:2px solid var(--color-bg);font:700 10px/14px system-ui}
+button.note{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;background:#E3F3EC;color:#123C35;border:0;border-left:0;padding:12px}button.note.read{background:none;color:var(--color-text-secondary);font-weight:400}
+.day{display:flex;flex-wrap:wrap;align-items:center;gap:6px}.day h3{margin-right:4px}.day button{width:32px;min-height:32px;padding:0;border-radius:99px;background:var(--color-surface);border:1px solid var(--color-border)}
+.day .Income{color:var(--color-income)}.day .Expense{color:var(--color-expense)}.day .Transfer{color:var(--color-info)}.day button[aria-pressed=true]{background:currentColor}.day button[aria-pressed=true] i{color:var(--color-surface)}
+.day output{font-size:12px;font-weight:700;transition:opacity .22s,filter .22s}.day output.fade{opacity:0;filter:blur(4px)}
+#me,#me.spot{width:36px;height:36px;min-height:36px;flex:none;padding:0;border-radius:50%;display:inline-grid;place-items:center}#me img{width:36px;height:36px;border-radius:50%}
+#me.spot{box-shadow:0 0 0 2px var(--color-bg),0 0 0 4px var(--color-accent);animation:none}
+dialog#lock{position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;border-radius:0;top:0;bottom:0;text-align:center;background:var(--color-bg);animation:none;padding:48px 24px}#lock>*{max-width:280px;margin:8px auto;display:block}#lock [hidden]{display:none}#lock input{text-align:center;font-size:28px;letter-spacing:.5em}
+.pattern:not([hidden]){display:grid!important;grid-template-columns:repeat(3,1fr);gap:28px;touch-action:none}.pattern button{width:56px;height:56px;border-radius:50%;margin:auto;padding:0;background:var(--color-surface);border:2px solid var(--color-border)}.pattern button[aria-pressed=true]{background:var(--color-primary-active)}
+#camdlg video{width:100%;max-height:55vh;border-radius:12px;background:#000;object-fit:cover}
+dialog#lock::backdrop{background:var(--color-bg)}

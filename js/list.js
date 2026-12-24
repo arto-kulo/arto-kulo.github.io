@@ -46,15 +46,15 @@ function server(ul, type, draw){
     if(!data) return;
     const mine=++seq;
     // Halaman pertama tanpa filter sudah ada di data awal: tidak perlu request
-    if(!s.q&&!s.from&&!s.to&&!type()&&s.page===1&&s.size===25&&data.txTotal!==undefined){ s.pages=Math.max(1,Math.ceil(data.txTotal/25)); draw(data.transactions.slice(0,25)); s.info(); return; }
+    if(!s.q&&!s.from&&!s.to&&!type()&&s.page===1&&s.size===25&&data.txTotal!==undefined){ s.pages=Math.max(1,Math.ceil(data.txTotal/25)); draw(data.transactions.slice(0,25),data.days); s.info(); return; }
     try{
       const r=await api('transactions.list',{page:s.page,size:s.size,q:s.q,from:s.from,to:s.to,type:type()});
-      if(mine!==seq) return; s.page=r.page; s.pages=r.pages; draw(r.rows); s.info();
+      if(mine!==seq) return; s.page=r.page; s.pages=r.pages; draw(r.rows,r.days); s.info();
     }catch(e){ $('#msg').textContent=e.message; }
   };
   return s;
 }
-const homeList=server('#rlist', ()=>'', rows=>{ let day=''; $('#rlist').innerHTML=rows.map(t=>(t.transaction_date!==day?`<li><h3>${esc(day=t.transaction_date)}</h3></li>`:'')+row(t,true)).join('')||'<li>Belum ada transaksi.</li>'; });
+const homeList=server('#rlist', ()=>'', (rows,days={})=>{ let day=''; $('#rlist').innerHTML=rows.map(t=>(t.transaction_date!==day?`<li>${dayHead(day=t.transaction_date,days)}</li>`:'')+row(t,true)).join('')||'<li>Belum ada transaksi.</li>'; });
 const trxList=server('#trx', ()=>tab, rows=>{ shown=rows; list(); if(!rows.length) $('#trx').innerHTML='<li>Tidak ada transaksi.</li>'; });
 const savList=server('#savs', ()=>'Savings', rows=>$('#savs').innerHTML=rows.map(t=>row(t)).join('')||'<li>Belum ada tabungan.</li>');
 // Hanya daftar pada menu yang sedang dibuka yang dimuat

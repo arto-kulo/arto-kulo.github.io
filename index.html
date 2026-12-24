@@ -86,7 +86,7 @@
    <label>Jenis<select name="account_type"><option value="Bank">Bank</option><option value="E-Wallet">E-wallet</option><option value="Cash">Tunai</option></select></label>
    <label>Saldo awal (Rp)<input name="opening_balance" class="rp" inputmode="numeric" min="0" step="1" value="0" required></label><button>Tambah rekening</button><button type="button" id="acancel" class="ghost" hidden>Batal ubah</button></form></section>
  <section><h2>Kategori</h2><ul id="cats"></ul><form data-action="categories.create"><label>Nama kategori<input name="category_name" maxlength="40" required></label><label>Jenis<select name="category_type"><option value="Expense">Pengeluaran</option><option value="Income">Pemasukan</option></select></label><button>Tambah kategori</button></form></section>
- <section id="report" data-perm="reports.view"><h2>Laporan</h2></section><section id="system" data-perm="helpdesk.edit"><h2>Sistem</h2></section><section id="gesture"><h2>Gestur</h2></section><section id="access" data-perm="users.manage"><h2>Hak akses</h2></section><section id="admin" hidden><h2>Tambah pengguna</h2><form data-action="users.create">
+ <section id="report" data-perm="reports.view"><h2>Laporan</h2></section><section id="system" data-perm="helpdesk.edit"><h2>Sistem</h2></section><section id="gesture"><h2>Gestur</h2></section><section id="applock"><h2>Kunci aplikasi</h2></section><section id="access" data-perm="users.manage"><h2>Hak akses</h2></section><section id="admin" hidden><h2>Tambah pengguna</h2><form data-action="users.create">
    <label>Nama lengkap<input name="full_name" required></label><label>Username<input name="username" autocomplete="username" required></label>
    <label>Password awal<input name="password" type="password" minlength="10" autocomplete="new-password" required></label><button>Tambah pengguna</button></form></section>
 </div></div></main>
@@ -281,4 +281,4 @@ document.addEventListener('click', e=>{
   if(b.dataset.del) run(b, async()=>{ await api(b.dataset.del+'.archive',{id:b.dataset.id}); return after('Diarsipkan.')(); });
   if(b.dataset.pay) run(b, async()=>{ await api('bills.pay',{id:b.dataset.pay,seen:data.items.bills.find(x=>x.id===b.dataset.pay).date}); return after('Tagihan dibayar.')(); });
 });
-</script><script src="ui.js"></script><script src="js/list.js"></script><script src="js/pwa.js"></script><script src="js/final.js"></script><script src="js/overview.js"></script><script src="js/tour.js"></script><script src="js/ux.js"></script><script src="js/extra18.js"></script></body></html>
+</script><script src="ui.js"></script><script src="js/list.js"></script><script src="js/pwa.js"></script><script src="js/final.js"></script><script src="js/overview.js"></script><script src="js/tour.js"></script><script src="js/ux.js"></script><script src="js/extra18.js"></script><script src="js/v21.js"></script></body></html>

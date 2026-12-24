@@ -1,6 +1,6 @@
 const ic = n => `<i class="bi bi-${n}" aria-hidden="true"></i>`;
 const MENU = {budget:[['Perencanaan',[['Anggaran','pie-chart'],['Tujuan keuangan','bullseye'],['Tambah tabungan','piggy-bank']]]],
-  more:[['Keuangan',[['Rekening','wallet2'],['Kategori','tags']]],['Harta & utang',[['Aset','house-door'],['Investasi','graph-up'],['Piutang','person-up'],['Kewajiban','credit-card']]],['Rutin',[['Tagihan','receipt']]],['Data',[['Laporan','file-earmark-bar-graph']]],['Administrasi',[['Gestur','hand-index'],['Tambah pengguna','person-plus'],['Sistem','gear'],['Hak akses','shield-lock']]]]};
+  more:[['Keuangan',[['Rekening','wallet2'],['Kategori','tags']]],['Harta & utang',[['Aset','house-door'],['Investasi','graph-up'],['Piutang','person-up'],['Kewajiban','credit-card']]],['Rutin',[['Tagihan','receipt']]],['Data',[['Laporan','file-earmark-bar-graph']]],['Administrasi',[['Gestur','hand-index'],['Kunci aplikasi','shield-lock'],['Tambah pengguna','person-plus'],['Sistem','gear'],['Hak akses','shield-lock']]]]};
 let view='home';
 const secs = v => [...document.querySelectorAll(`[data-view=${v}]>section`)];
 const allowed = s => { const p = s.id==='admin'?'users.create':s.dataset.perm; return !p || data?.perms.includes(p); };
