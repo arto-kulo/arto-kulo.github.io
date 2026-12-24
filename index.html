@@ -281,4 +281,4 @@ document.addEventListener('click', e=>{
   if(b.dataset.del) run(b, async()=>{ await api(b.dataset.del+'.archive',{id:b.dataset.id}); return after('Diarsipkan.')(); });
   if(b.dataset.pay) run(b, async()=>{ await api('bills.pay',{id:b.dataset.pay,seen:data.items.bills.find(x=>x.id===b.dataset.pay).date}); return after('Tagihan dibayar.')(); });
 });
-</script><script src="ui.js"></script><script src="js/list.js"></script><script src="js/pwa.js"></script><script src="js/final.js"></script><script src="js/overview.js"></script><script src="js/tour.js"></script><script src="js/ux.js"></script><script src="js/extra18.js"></script><script src="js/v21.js"></script></body></html>
+</script><script src="ui.js"></script><script src="js/list.js"></script><script src="js/pwa.js"></script><script src="js/final.js"></script><script src="js/overview.js"></script><script src="js/tour.js"></script><script src="js/ux.js"></script><script src="js/extra18.js"></script><script src="js/v21.js"></script><script src="js/v22.js"></script></body></html>

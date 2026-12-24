@@ -1,20 +1,19 @@
-# Pembaruan ArtoKulo v21 (syarat: v20 sudah terpasang)
+# Pembaruan ArtoKulo v22 (syarat: v21 sudah terpasang)
 
 ## A. Apps Script
-1. Ganti `Code.gs` dan `Fitur.gs`.
+1. Ganti `Code.gs`.
 2. Deploy > Manage deployments > pensil > Versi baru > Deploy. Tanpa migrasi.
 
 ## B. GitHub
-Ganti: `index.html`, `ui.js`, `service-worker.js`, `css/app.css`, `js/list.js`, `js/modules/scan.js`,
-dan tambahkan `js/v21.js`. Commit, tunggu 1-2 menit, lalu di ponsel tutup aplikasi dan buka dua kali.
+Ganti: `index.html`, `service-worker.js`, `css/app.css`, `js/v21.js`, `js/modules/scan.js`,
+dan tambahkan `js/v22.js`. Commit, tunggu 1-2 menit, lalu di ponsel tutup aplikasi dan buka dua kali.
 
-## C. Uji
-- Lonceng: ada angka merah; ketuk notifikasi membuka formnya; Tandai semua dibaca.
-- Smart Scan > Jepret struk: izinkan kamera; hasil langsung masuk form tanpa popup.
-- Lainnya > Kunci aplikasi: aktifkan PIN atau pola, tutup aplikasi, buka lagi.
-- Beranda: ketuk ikon di samping tanggal untuk melihat total hari itu.
-- Tutup Help Desk: lingkaran sorot pas di foto profil.
+## C. Perlu dilakukan sekali
+Buat ulang PIN/pola di Lainnya > Kunci aplikasi (kunci lama hanya ada di perangkat dan tidak dipakai lagi).
 
-## Catatan kunci aplikasi
-- Berlaku per perangkat. Ini pengunci layar, bukan pengganti password akun.
-- Lupa PIN/pola, atau salah 5 kali: otomatis keluar, lalu masuk dengan password.
+## D. Uji
+- Masuk dengan "Ingat saya", tutup aplikasi, buka lagi: diminta PIN/pola.
+- Refresh atau minimize: tidak diminta.
+- Keluar lalu masuk dengan password: tidak diminta.
+- Buka di perangkat kedua: notifikasi yang sudah dibaca tetap terbaca.
+- Smart Scan > Jepret struk: kamera ponsel terbuka, lalu ada animasi pemindaian.
