@@ -70,8 +70,6 @@ document.addEventListener('click', e=>{
     if(li){ li.classList.add('hl'); li.scrollIntoView({block:'center'}); li.focus({preventScroll:true}); }
   }
 });
-let timer;
-new MutationObserver(()=>{ const t=$('#toast'); if(!$('#msg').textContent) return; if(!t.open) t.showModal(); clearTimeout(timer); timer=setTimeout(()=>t.close(),5000); }).observe($('#msg'),{childList:true});
 document.addEventListener('input', e=>{ const i=e.target; if(i.name==='username'){ const p=i.selectionStart; i.value=i.value.toLowerCase(); i.setSelectionRange(p,p); } });
 // Geser satu jari: pindah submenu atau menu. Cubit dua jari tetap untuk zoom.
 let start=null;

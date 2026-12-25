@@ -1,18 +1,13 @@
-# Pembaruan ArtoKulo v23
+# Pembaruan ArtoKulo v24 (syarat: v23 sudah terpasang)
 
-## A. Apps Script
-`Code.gs` versi v22 harus sudah terpasang dan di-Deploy sebagai **Versi baru**. Jika belum, pakai `backend/Code.gs` di zip ini.
+Backend tidak berubah, tidak perlu Deploy.
 
-## B. GitHub
-Unggah semua isi folder `frontend/` dari zip ini (struktur folder tetap), lalu Commit.
+1. Di GitHub, ganti: `css/app.css`, `ui.js`, `js/ux.js`, `js/v21.js`, `js/extra18.js`, `service-worker.js`.
+2. Commit, tunggu 1-2 menit. Di tiap perangkat: buka, tunggu 5 detik, tutup, buka lagi.
+3. Menu akun harus tertulis **ArtoKulo versi 24**.
 
-## C. Di SETIAP perangkat
-Buka situs, tunggu 5 detik, tutup, buka lagi.
-Buka menu akun: di bawah harus tertulis **ArtoKulo versi 23**.
-Jika belum: hapus data situs di browser (atau hapus aplikasi dari layar utama lalu pasang lagi).
-
-## D. Uji
-- Pola: saat dibuka hanya titik putih kecil; saat disentuh kuning, ada garis.
-- PIN: angka 3 kolom, tanpa tombol Lanjut.
-- Rekap tanggal hilang setelah 10 detik.
-- Baca notifikasi di perangkat 1, lalu di perangkat 2 ketuk lonceng.
+## Aturan pop-up
+- Berhasil: notifikasi kecil di bawah, 4 detik (+1 detik tiap 10 kata, maks. 8), ada garis waktu, berhenti saat disorot.
+- Gagal dan peringatan: tetap tampil sampai ditutup (X, Tutup, Esc, atau ketuk area gelap).
+- Konfirmasi dan form: tidak menutup otomatis.
+- Pop-up promo: aplikasi tidak memilikinya.

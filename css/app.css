@@ -132,8 +132,8 @@ button.note{display:flex;gap:12px;align-items:flex-start;text-align:left;width:1
 .day output{font-size:12px;font-weight:700;transition:opacity .22s,filter .22s}.day output.fade{opacity:0;filter:blur(4px)}
 #me,#me.spot{width:36px;height:36px;min-height:36px;flex:none;padding:0;border-radius:50%;display:inline-grid;place-items:center}#me img{width:36px;height:36px;border-radius:50%}
 #me.spot{box-shadow:0 0 0 2px var(--color-bg),0 0 0 4px var(--color-accent);animation:none}
-dialog#lock{position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;border-radius:0;top:0;bottom:0;text-align:center;background:var(--color-bg);animation:none;padding:48px 24px}#lock>*{max-width:280px;margin:8px auto;display:block}#lock [hidden]{display:none}#lock input{text-align:center;font-size:28px;letter-spacing:.5em}
-.pattern:not([hidden]){display:grid!important;grid-template-columns:repeat(3,1fr);gap:28px;touch-action:none}.pattern button{width:56px;height:56px;border-radius:50%;margin:auto;padding:0;background:var(--color-surface);border:2px solid var(--color-border)}.pattern button[aria-pressed=true]{background:var(--color-primary-active)}
+
+
 #camdlg video{width:100%;max-height:55vh;border-radius:12px;background:#000;object-fit:cover}
 dialog#lock::backdrop{background:var(--color-bg)}
 .day output{flex-basis:100%}.day output:empty{display:none}
@@ -153,3 +153,15 @@ dialog#lock>*{margin:6px auto;max-width:300px}dialog#lock [hidden]{display:none!
 #lt:focus{outline:none}#lock .pattern button:focus:not(:focus-visible){outline:none}#lock .pattern button:focus-visible{outline:2px solid #fff;outline-offset:-24px;border-radius:50%}
 dialog#lock>i.bi-lock-fill{font-size:28px}#lock .pad button{font-weight:600}#lock .pad{grid-template-columns:repeat(3,72px);justify-content:center}#lock .lockfoot button{text-decoration:underline;font-weight:600}
 .ver{display:block;text-align:center;padding:6px;color:var(--color-text-secondary)}
+
+/* v24 */
+dialog#lock[open]{position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;border:0;border-radius:0;text-align:center;overflow-y:auto;animation:none;justify-content:safe center}
+dialog#lock .lockfoot{display:grid;grid-template-columns:repeat(3,72px);column-gap:24px;width:264px;margin:20px auto 0!important}
+dialog#lock[data-type=pattern] .lockfoot{grid-template-columns:repeat(3,88px);column-gap:0}
+dialog#lock .lockfoot button{width:100%;padding:0;text-align:center;justify-self:center;text-decoration:none;font-size:15px}
+dialog#lock .lockfoot [data-l=forgot]{grid-column:1}dialog#lock .lockfoot [data-l=cancel]{grid-column:3}
+@media(max-height:640px){#lock .pad{grid-template-columns:repeat(3,64px);gap:8px 20px}#lock .pad button{width:64px;height:64px}dialog#lock .lockfoot{grid-template-columns:repeat(3,64px);column-gap:20px;width:232px;margin-top:8px!important}}
+#snack{position:fixed;inset:auto 16px calc(88px + env(safe-area-inset-bottom,0px)) 16px;margin:0 auto;width:fit-content;max-width:min(420px,calc(100vw - 32px));padding:14px 16px 16px;border:0;border-radius:14px;overflow:hidden;background:#ECFDF3;color:#14532D;box-shadow:0 10px 30px #0004;font-weight:600}
+#snack:popover-open{display:flex;gap:10px;align-items:center}#snack>i{font-size:22px;color:#16845B}
+#snack b{position:absolute;left:0;bottom:0;height:3px;width:100%;background:#16845B;transform-origin:left;animation:shrink linear forwards}#snack:hover b,#snack:active b,#coach:hover{animation-play-state:paused}@keyframes shrink{to{transform:scaleX(0)}}
+#toast .tutup,#ask .tutup{width:100%;margin-top:12px}

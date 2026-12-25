@@ -26,7 +26,7 @@
     try{ const f=await api('app.bootstrap'); data.read=f.read; build(); }catch{} };
   $('#bell').addEventListener('click',resync);
   document.addEventListener('visibilitychange',()=>{ if(!document.hidden) resync(); });
-  $('#akun').insertAdjacentHTML('beforeend','<small class="ver">ArtoKulo versi 23</small>');
+  $('#akun').insertAdjacentHTML('beforeend','<small class="ver">ArtoKulo versi 24</small>');
   const baseUi=ui; window.ui=()=>{ baseUi(); build(); syncLock(); paintLock(); };
   function go(n){
     mark([n.id]); $('#notif').close(); show(n.view);
@@ -55,7 +55,7 @@
   const reset=()=>{ value=[]; paintValue(); };
   const say=m=>{ reset(); L.querySelector('p').textContent=m; };
   const submit=async()=>{ if(busy) return; if(type==='pattern'&&value.length<4) return say('Hubungkan minimal 4 titik.'); busy=true; try{ await job(value.join(type==='pin'?'':'-')); }finally{ busy=false; } };
-  const ask=(t,title,fn,hint)=>{ type=t; job=fn; reset(); $('#lt').textContent=title; L.querySelector('p').textContent=hint||(t==='pin'?'Masukkan 6 angka.':'Gambar pola Anda.');
+  const ask=(t,title,fn,hint)=>{ type=t; $('#lock').dataset.type=t; job=fn; reset(); $('#lt').textContent=title; L.querySelector('p').textContent=hint||(t==='pin'?'Masukkan 6 angka.':'Gambar pola Anda.');
     pins.hidden=pad.hidden=t!=='pin'; pat.hidden=t==='pin'; L.querySelector('[data-l=forgot]').style.visibility=locked?'visible':'hidden'; if(!L.open) L.showModal(); $('#lt').focus(); };
   const digit=k=>{ if(busy) return; if(k==='del') value.pop(); else if(value.length<6) value.push(k); paintValue(); if(value.length===6) setTimeout(submit,120); };
   pad.onclick=e=>{ const k=e.target.closest('[data-key]')?.dataset.key; if(k) digit(k); };
@@ -89,7 +89,7 @@
     if(b.dataset.read!==undefined) mark([notes[b.dataset.read].id]);
     if(b.id==='readall') mark(notes.map(n=>n.id));
     if(b.dataset.sum!==undefined){ const box=b.parentElement, o=box.querySelector('output'); box.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b)); o.classList.add('fade');
-      clearTimeout(o.hideTimer); o.hideTimer=setTimeout(()=>{ o.classList.add('fade'); setTimeout(()=>{ o.textContent=''; o.className=''; b.setAttribute('aria-pressed','false'); },250); },10000);
+      clearTimeout(o.hideTimer); o.hideTimer=setTimeout(()=>{ o.classList.add('fade'); setTimeout(()=>{ o.textContent=''; o.className=''; b.setAttribute('aria-pressed','false'); },250); },5000);
       setTimeout(()=>{ o.className=b.dataset.kind; o.textContent=`${b.dataset.label}: ${$('#app').classList.contains('masked')?'Rp ******':rp(+b.dataset.sum)}`; },220); }
     if(b.dataset.set){ const t=b.dataset.set, c=mine(), next=()=>t==='off'?(L.close(),save(null)):create(t);
       if(!c) next(); else ask(c.type,'Masukkan kunci saat ini',async v=>{ if(await check(v)) next(); else say('Belum cocok.'); }); }

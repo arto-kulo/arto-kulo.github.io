@@ -66,7 +66,7 @@
     const c=$('#coach'), r=$('#me').getBoundingClientRect();
     c.innerHTML='<strong>Help Desk disembunyikan</strong><span>Butuh bantuan? Ketuk foto profil, lalu pilih Help Desk.</span>';
     c.style.top=r.bottom+14+'px'; c.style.right=Math.max(8,innerWidth-r.right-4)+'px';
-    c.classList.remove('gone'); $('#me').classList.add('spot'); clearTimeout(timer); timer=setTimeout(endCoach,5000); };
+    c.classList.remove('gone'); $('#me').classList.add('spot'); clearTimeout(timer); timer=setTimeout(endCoach,7000); c.onmouseenter=()=>clearTimeout(timer); c.onmouseleave=()=>timer=setTimeout(endCoach,3000); };
   $('#me').addEventListener('click',endCoach); $('#coach').onclick=endCoach;
 
   document.addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return;
